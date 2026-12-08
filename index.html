@@ -3,107 +3,137 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fff0f7">
-<title>YUNA – Deine Assistentin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#170e24">
+<title>YUNA – AI Assistant</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: -apple-system, sans-serif;
-  background: linear-gradient(160deg,#fff8fc,#fce5f1);
-  color: #493544;
-  display: flex;
-  justify-content: center;
+*{box-sizing:border-box}
+body{
+ margin:0;color:white;font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+ background:radial-gradient(ellipse at 50% 35%,#593052,#21162f 60%,#100d1c);
+ min-height:100vh;overflow-x:hidden
 }
-main {
-  width: 100%;
-  max-width: 480px;
-  padding: 28px 20px;
-  text-align: center;
+.app{min-height:100vh;padding:22px 18px 30px;max-width:650px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:30px;font-weight:800;letter-spacing:3px;color:#ffb6df}
+.small{font-size:12px;color:#d9b8d5}
+.clock{text-align:right;font-size:13px;color:#f5d9ec}
+.hero{text-align:center;padding:25px 0 15px}
+.avatar{
+ width:min(72vw,330px);height:min(72vw,330px);margin:auto;
+ border-radius:50%;border:2px solid #ffb8e3;
+ background:radial-gradient(circle at 50% 35%,#f9d5ed,#bd82b7 48%,#59345f 75%);
+ box-shadow:0 0 45px #ef8bc966;
+ display:flex;align-items:center;justify-content:center;
+ font-size:115px;position:relative
 }
-h1 { font-size: 38px; margin: 12px 0 4px; }
-.sub { color: #a77c96; margin-bottom: 25px; }
-.avatar {
-  width: 210px;
-  height: 210px;
-  margin: 25px auto;
-  border-radius: 50%;
-  background: linear-gradient(145deg,#fff,#f4c9df);
-  border: 5px solid white;
-  box-shadow: 0 12px 35px #dca9c566;
-  display: grid;
-  place-items: center;
-  font-size: 90px;
+.avatar:after{content:"";position:absolute;inset:10px;border:1px solid #ffffff66;border-radius:50%}
+h1{font-size:32px;letter-spacing:4px;margin:18px 0 4px;color:#ffd2eb}
+.greeting{color:#e8c6df;font-size:15px}
+.status{color:#9ff0d0;font-size:12px;margin-top:12px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.card{
+ background:#ffffff12;border:1px solid #e8a9d655;border-radius:17px;
+ padding:15px;backdrop-filter:blur(10px)
 }
-.status {
-  color: #b36e99;
-  font-size: 14px;
-  margin: 18px 0;
+.card strong{display:block;color:#ffc8e7;margin-bottom:7px}
+.card span{font-size:13px;color:#e7d5e5}
+.panel{
+ background:#ffffff12;border:1px solid #e8a9d677;border-radius:20px;
+ padding:17px;margin-top:15px
 }
-.panel {
-  background: #ffffffc9;
-  padding: 20px;
-  border-radius: 24px;
-  box-shadow: 0 8px 25px #dca9c533;
+.panel h2{font-size:17px;color:#ffd0ea;margin:0 0 12px}
+input{
+ width:100%;padding:15px;border-radius:13px;border:1px solid #d99ac7;
+ background:#24182e;color:white;font-size:15px
 }
-textarea {
-  width: 100%;
-  min-height: 100px;
-  border: 1px solid #efd4e3;
-  border-radius: 15px;
-  padding: 14px;
-  font: inherit;
-  resize: vertical;
-  outline: none;
+button{
+ border:0;border-radius:13px;padding:14px 16px;
+ background:linear-gradient(100deg,#e77fbb,#a76ac4);
+ color:white;font-size:15px;font-weight:650
 }
-button {
-  width: 100%;
-  margin-top: 14px;
-  padding: 16px;
-  border: 0;
-  border-radius: 16px;
-  background: linear-gradient(100deg,#e99ac2,#d77eae);
-  color: white;
-  font-size: 17px;
-  font-weight: 600;
-}
-button:active { opacity: .8; }
-#message { color: #a77c96; font-size: 13px; }
-footer { margin-top: 25px; color: #b28ca4; font-size: 12px; }
+.action{width:100%;margin-top:10px}
+nav{display:flex;justify-content:space-around;gap:6px;margin-top:20px}
+nav button{flex:1;padding:12px 4px;font-size:12px;background:#ffffff18;border:1px solid #e8a9d655}
+#presentation{display:none}
+#presentation p{line-height:1.6;color:#ead8e8}
+footer{text-align:center;color:#bda3bd;font-size:11px;margin:25px 0}
 </style>
 </head>
 <body>
-<main>
-  <div class="sub">DEINE PERSÖNLICHE KI-ASSISTENTIN</div>
-  <h1>YUNA</h1>
-  <div class="sub">Always by your side ♡</div>
+<div class="app">
+<header>
+ <div>
+  <div class="logo">YUNA ✿</div>
+  <div class="small">YOUR PERSONAL AI</div>
+ </div>
+ <div class="clock" id="clock">Deine Assistentin</div>
+</header>
 
-  <div class="avatar">🌸</div>
+<section class="hero">
+ <div class="avatar" id="avatar">🌸</div>
+ <h1>YUNA</h1>
+ <div class="greeting" id="greeting">Hallo! Schön, dass du da bist. ♡</div>
+ <div class="status">● ONLINE – BEREIT FÜR DICH</div>
+</section>
 
-  <div class="status">● YUNA ist bereit</div>
+<section class="cards">
+ <div class="card"><strong>📈 Börse</strong><span>Deine Marktübersicht</span></div>
+ <div class="card"><strong>🌍 Nachrichten</strong><span>Die Welt im Überblick</span></div>
+ <div class="card"><strong>💪 Fitness</strong><span>Deine Fortschritte</span></div>
+ <div class="card"><strong>🤖 Technologie</strong><span>KI und Innovationen</span></div>
+</section>
 
-  <section class="panel">
-    <textarea id="message" placeholder="Schreib YUNA eine Nachricht ..."></textarea>
-    <button onclick="sendMessage()">Nachricht senden</button>
-    <p id="status">Deine Assistentin wartet auf dich.</p>
-  </section>
+<section class="panel" id="chat">
+ <h2>♡ Was möchtest du wissen?</h2>
+ <input id="question" placeholder="Schreib YUNA eine Nachricht ...">
+ <button class="action" onclick="showPresentation()">YUNA fragen</button>
+</section>
 
-  <footer>YUNA AI · Deine persönliche Begleiterin</footer>
-</main>
+<section class="panel" id="presentation">
+ <h2 id="presentationTitle">YUNAs Präsentation</h2>
+ <p id="presentationText"></p>
+ <button onclick="closePresentation()">Zurück</button>
+</section>
+
+<nav>
+ <button onclick="showTopic('Finanzen')">📊<br>Finanzen</button>
+ <button onclick="showTopic('Fitness')">💪<br>Fitness</button>
+ <button onclick="showTopic('News')">📰<br>News</button>
+ <button onclick="showTopic('Tipps')">💡<br>Tipps</button>
+ <button onclick="showTopic('Einstellungen')">⚙️<br>Mehr</button>
+</nav>
+<footer>YUNA AI · Deine persönliche Begleiterin ♡</footer>
+</div>
 
 <script>
-function sendMessage() {
-  const input = document.getElementById("message");
-  const status = document.getElementById("status");
+function updateClock(){
+ document.getElementById("clock").textContent=
+ new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+}
+updateClock();
+setInterval(updateClock,30000);
 
-  if (!input.value.trim()) {
-    status.textContent = "Schreib mir zuerst eine Nachricht ♡";
-    return;
-  }
-
-  status.textContent = "Die Verbindung zu YUNA wird im nächsten Schritt eingerichtet.";
+function showPresentation(){
+ const q=document.getElementById("question").value.trim();
+ if(!q)return;
+ document.getElementById("presentationTitle").textContent="Deine Anfrage";
+ document.getElementById("presentationText").textContent=
+ "Du möchtest mehr erfahren über: "+q+
+ ". Die intelligente Antwort- und Präsentationsfunktion wird im nächsten Entwicklungsschritt angeschlossen.";
+ document.getElementById("presentation").style.display="block";
+ document.getElementById("chat").style.display="none";
+}
+function showTopic(topic){
+ document.getElementById("presentationTitle").textContent=topic;
+ document.getElementById("presentationText").textContent=
+ "Hier entsteht YUNAs Bereich für "+topic+". Die passenden Informationen und interaktiven Präsentationen werden später eingebunden.";
+ document.getElementById("presentation").style.display="block";
+ document.getElementById("chat").style.display="none";
+}
+function closePresentation(){
+ document.getElementById("presentation").style.display="none";
+ document.getElementById("chat").style.display="block";
 }
 </script>
 </body>
