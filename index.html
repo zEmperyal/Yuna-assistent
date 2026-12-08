@@ -1,1 +1,111 @@
 
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f7">
+<title>YUNA – Deine Assistentin</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, sans-serif;
+  background: linear-gradient(160deg,#fff8fc,#fce5f1);
+  color: #493544;
+  display: flex;
+  justify-content: center;
+}
+main {
+  width: 100%;
+  max-width: 480px;
+  padding: 28px 20px;
+  text-align: center;
+}
+h1 { font-size: 38px; margin: 12px 0 4px; }
+.sub { color: #a77c96; margin-bottom: 25px; }
+.avatar {
+  width: 210px;
+  height: 210px;
+  margin: 25px auto;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#fff,#f4c9df);
+  border: 5px solid white;
+  box-shadow: 0 12px 35px #dca9c566;
+  display: grid;
+  place-items: center;
+  font-size: 90px;
+}
+.status {
+  color: #b36e99;
+  font-size: 14px;
+  margin: 18px 0;
+}
+.panel {
+  background: #ffffffc9;
+  padding: 20px;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px #dca9c533;
+}
+textarea {
+  width: 100%;
+  min-height: 100px;
+  border: 1px solid #efd4e3;
+  border-radius: 15px;
+  padding: 14px;
+  font: inherit;
+  resize: vertical;
+  outline: none;
+}
+button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 16px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(100deg,#e99ac2,#d77eae);
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+}
+button:active { opacity: .8; }
+#message { color: #a77c96; font-size: 13px; }
+footer { margin-top: 25px; color: #b28ca4; font-size: 12px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="sub">DEINE PERSÖNLICHE KI-ASSISTENTIN</div>
+  <h1>YUNA</h1>
+  <div class="sub">Always by your side ♡</div>
+
+  <div class="avatar">🌸</div>
+
+  <div class="status">● YUNA ist bereit</div>
+
+  <section class="panel">
+    <textarea id="message" placeholder="Schreib YUNA eine Nachricht ..."></textarea>
+    <button onclick="sendMessage()">Nachricht senden</button>
+    <p id="status">Deine Assistentin wartet auf dich.</p>
+  </section>
+
+  <footer>YUNA AI · Deine persönliche Begleiterin</footer>
+</main>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const status = document.getElementById("status");
+
+  if (!input.value.trim()) {
+    status.textContent = "Schreib mir zuerst eine Nachricht ♡";
+    return;
+  }
+
+  status.textContent = "Die Verbindung zu YUNA wird im nächsten Schritt eingerichtet.";
+}
+</script>
+</body>
+</html>
+
