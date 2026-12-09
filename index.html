@@ -162,73 +162,73 @@ button {
 
 /* Seitliche Informationsbereiche */
 
+
 .widgets {
   position: absolute;
   z-index: 4;
-  top: 33%;
+  top: 35%;
   left: 0;
   right: 0;
   display: flex;
   justify-content: space-between;
-  padding: 0 9px;
+  padding: 0 10px;
   pointer-events: none;
 }
 
 .widget-column {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  width: 91px;
+  gap: 16px;
+  width: 74px;
   pointer-events: auto;
 }
 
 .widget {
   width: 100%;
-  min-height: 94px;
-  padding: 10px 8px;
-  border-radius: 17px;
-  border: 1px solid rgba(255, 202, 244, .35);
-  background: var(--glass);
-  backdrop-filter: blur(9px);
-  -webkit-backdrop-filter: blur(9px);
-  box-shadow: 0 5px 25px rgba(0,0,0,.14);
+  min-height: 69px;
+  padding: 7px 4px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 220, 250, .20);
+  background: rgba(35, 18, 48, .30);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-shadow: 0 3px 15px rgba(0,0,0,.10);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  transition: background .2s, transform .2s;
+  gap: 3px;
 }
 
 .widget:active {
   transform: scale(.96);
-  background: rgba(116, 49, 125, .7);
+  background: rgba(116, 49, 125, .55);
 }
 
 .widget-icon {
-  font-size: 21px;
-  line-height: 1.2;
-  filter: drop-shadow(0 0 8px #f4a1ed);
+  font-size: 16px;
+  line-height: 1.1;
 }
 
 .widget-label {
-  font-size: 9px;
+  font-size: 8px;
   color: #f5bce9;
   letter-spacing: 1px;
   font-weight: 700;
 }
 
 .widget-value {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 750;
   color: white;
 }
 
 .widget-detail {
-  font-size: 9px;
+  font-size: 8px;
   color: #e7d3ed;
 }
+
 
 /* Benachrichtigung für Briefings */
 
