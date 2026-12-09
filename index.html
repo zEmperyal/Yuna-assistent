@@ -3,344 +3,621 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#17112d">
-<title>YUNA – Deine Assistentin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#180d25">
+<title>YUNA – Personal AI</title>
 
 <style>
+:root {
+  --pink: #f39bd7;
+  --purple: #b783df;
+  --glass: rgba(30, 13, 43, .48);
+  --white: #fff3ff;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body {
-  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-  color: white;
-  background: #17112d;
+html, body {
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
+  background: #180d25;
+  color: var(--white);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
 }
 
 .app {
-  position: relative;
-  height: 100dvh;
+  position: fixed;
+  inset: 0;
   width: 100%;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
+  isolation: isolate;
   background:
-    radial-gradient(ellipse at 50% 40%, #754b9d 0%, transparent 48%),
-    linear-gradient(160deg, #17112d, #35204f 55%, #17112d);
+    radial-gradient(ellipse at 50% 40%, #98518d 0%, #48254f 42%, #180d25 100%);
 }
 
-.glow {
+/* Hintergrund und YUNA */
+
+.ambient {
   position: absolute;
-  width: 85vw;
-  height: 85vw;
-  left: 8%;
-  top: 17%;
-  border-radius: 50%;
-  background: #d65bcb;
-  filter: blur(100px);
-  opacity: .22;
-}
-
-.top {
-  position: absolute;
-  top: max(25px, env(safe-area-inset-top));
-  left: 22px;
-  right: 22px;
-  z-index: 5;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 25px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-shadow: 0 0 20px #e58bff;
-}
-
-.status {
-  font-size: 11px;
-  color: #b8ffd8;
-  background: #ffffff12;
-  border: 1px solid #ffffff25;
-  padding: 7px 12px;
-  border-radius: 30px;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse at 50% 42%, #e18bd0 0%, transparent 48%),
+    radial-gradient(ellipse at 10% 70%, #9b4baf55, transparent 40%),
+    radial-gradient(ellipse at 90% 30%, #6655b955, transparent 40%);
 }
 
 .character {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1;
+  z-index: -1;
+  overflow: hidden;
 }
 
 .character img {
   width: 100%;
   height: 100%;
+  display: block;
   object-fit: cover;
-  object-position: center 35%;
-  opacity: .96;
+  object-position: center center;
 }
 
-.character-placeholder {
-  font-size: 145px;
-  filter: drop-shadow(0 0 35px #e77cff);
-}
-
-.welcome {
+.character::after {
+  content: "";
   position: absolute;
-  z-index: 3;
-  top: 13%;
-  left: 0;
-  right: 0;
-  text-align: center;
-  text-shadow: 0 2px 15px #170c2a;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 9, 30, .30),
+    transparent 23%,
+    transparent 68%,
+    rgba(20, 9, 30, .48)
+  );
+  pointer-events: none;
 }
 
-.welcome h1 {
-  font-size: 25px;
-  margin-bottom: 5px;
+/* Kopfbereich */
+
+.header {
+  position: absolute;
+  top: max(14px, env(safe-area-inset-top));
+  left: 20px;
+  right: 20px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
 }
 
-.welcome p {
-  font-size: 12px;
-  color: #f0d9ff;
+.brand {
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: #f5a4dc;
+  text-shadow: 0 0 20px #ec86e8;
 }
 
-.info {
+.brand small {
+  display: block;
+  margin-top: 8px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #ead2ee;
+  font-weight: 600;
+}
+
+.online {
+  text-align: right;
+  font-size: 11px;
+  color: #9af4c9;
+  padding-top: 7px;
+  text-shadow: 0 0 12px #80f5c9;
+}
+
+.online span {
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+/* Kleine Begrüßung */
+
+.greeting {
   position: absolute;
   z-index: 4;
-  top: 34%;
-  width: 105px;
-  padding: 12px 9px;
-  border-radius: 18px;
-  background: #21163155;
-  border: 1px solid #ffffff30;
-  backdrop-filter: blur(9px);
-  box-shadow: 0 5px 25px #10091e33;
-}
-
-.left {
-  left: 10px;
-}
-
-.right {
-  right: 10px;
-}
-
-.info .symbol {
-  font-size: 19px;
-  margin-bottom: 7px;
-}
-
-.info .heading {
-  font-size: 10px;
-  color: #d9b8ff;
-  letter-spacing: 1px;
-  margin-bottom: 5px;
-}
-
-.info .value {
-  font-size: 14px;
+  top: 13%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 76%;
+  padding: 9px 16px;
+  border: 1px solid #f3a5dc77;
+  border-radius: 30px;
+  background: rgba(28, 12, 39, .36);
+  backdrop-filter: blur(8px);
+  color: #ffd2f0;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 1.1px;
+  text-align: center;
+  white-space: nowrap;
 }
 
-.info .detail {
-  font-size: 10px;
-  color: #e4d7f0;
-  margin-top: 4px;
-}
+/* Seitliche Informationsbereiche */
 
-.info + .info {
-  margin-top: 115px;
-}
-
-.bottom {
+.widgets {
   position: absolute;
-  z-index: 6;
-  bottom: 0;
+  z-index: 4;
+  top: 33%;
   left: 0;
   right: 0;
-  padding: 12px 8px max(22px, env(safe-area-inset-bottom));
-  background: linear-gradient(transparent, #160f29ed 30%);
   display: flex;
-  justify-content: space-around;
-  align-items: center;
+  justify-content: space-between;
+  padding: 0 9px;
+  pointer-events: none;
 }
 
-.nav {
-  color: #d5c4e7;
-  background: none;
-  border: 0;
-  font-size: 10px;
+.widget-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 91px;
+  pointer-events: auto;
+}
+
+.widget {
+  width: 100%;
+  min-height: 94px;
+  padding: 10px 8px;
+  border-radius: 17px;
+  border: 1px solid rgba(255, 202, 244, .35);
+  background: var(--glass);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  box-shadow: 0 5px 25px rgba(0,0,0,.14);
+  text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  transition: background .2s, transform .2s;
 }
 
-.nav span {
+.widget:active {
+  transform: scale(.96);
+  background: rgba(116, 49, 125, .7);
+}
+
+.widget-icon {
   font-size: 21px;
+  line-height: 1.2;
+  filter: drop-shadow(0 0 8px #f4a1ed);
 }
 
-.nav.active {
-  color: #ffb9f4;
+.widget-label {
+  font-size: 9px;
+  color: #f5bce9;
+  letter-spacing: 1px;
   font-weight: 700;
 }
 
-.nav.home span {
+.widget-value {
+  font-size: 13px;
+  font-weight: 750;
+  color: white;
+}
+
+.widget-detail {
+  font-size: 9px;
+  color: #e7d3ed;
+}
+
+/* Benachrichtigung für Briefings */
+
+.briefing-notice {
+  position: absolute;
+  z-index: 8;
+  top: max(62px, calc(env(safe-area-inset-top) + 48px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 42px);
+  max-width: 390px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 15px;
+  border: 1px solid #f2a4e7;
+  border-radius: 17px;
+  background: rgba(43, 18, 56, .92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 24px #d66ac955;
+}
+
+.briefing-notice.visible {
+  display: flex;
+}
+
+.briefing-notice strong {
+  display: block;
+  font-size: 12px;
+}
+
+.briefing-notice small {
+  display: block;
+  margin-top: 4px;
+  font-size: 10px;
+  color: #e8cce9;
+}
+
+.briefing-notice button {
+  border: 0;
+  border-radius: 20px;
+  padding: 8px 12px;
+  background: linear-gradient(120deg, #ed91d1, #a777d8);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* Navigation */
+
+.navigation {
+  position: absolute;
+  z-index: 7;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 76px;
+  padding: 9px 8px max(12px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 10, 34, .10),
+    rgba(22, 10, 34, .94) 35%
+  );
+  border-top: 1px solid rgba(255,255,255,.10);
+}
+
+.nav-item {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: #d3b9d8;
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.nav-icon {
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.nav-item.active {
+  color: #ffb7e9;
+  text-shadow: 0 0 14px #f38adf;
+}
+
+.nav-item.home .nav-icon {
   width: 47px;
   height: 47px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(140deg, #f38be9, #8864f5);
+  font-size: 25px;
   color: white;
-  font-size: 23px;
-  box-shadow: 0 0 24px #dc80ff80;
+  background: linear-gradient(140deg, #f29bd6, #9868dc);
+  box-shadow: 0 0 22px #e58bdf99;
 }
 
+/* Präsentationsmodus */
+
 .presentation {
-  display: none;
   position: absolute;
-  inset: 0;
   z-index: 10;
-  background: #17112df2;
-  padding: 25px;
+  inset: 0;
+  display: none;
   align-items: center;
   justify-content: center;
+  padding: 30px 24px;
+  background:
+    radial-gradient(ellipse at center, #54306e 0%, #1b102d 75%);
   text-align: center;
 }
 
-.presentation.show {
+.presentation.visible {
   display: flex;
 }
 
+.presentation-content {
+  width: 100%;
+  max-width: 450px;
+}
+
+.presentation-tag {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #e9a8e8;
+  margin-bottom: 20px;
+}
+
 .presentation h2 {
-  font-size: 27px;
-  margin-bottom: 15px;
+  font-size: 29px;
+  margin-bottom: 18px;
 }
 
 .presentation p {
-  color: #e1d3f4;
-  line-height: 1.6;
+  color: #ead9f0;
+  font-size: 15px;
+  line-height: 1.65;
+  white-space: pre-line;
 }
 
-.presentation button {
-  margin-top: 25px;
-  padding: 12px 25px;
-  border: 0;
+.presentation-close {
+  margin-top: 30px;
+  border: 1px solid #efb1e6;
   border-radius: 30px;
-  background: #d879e9;
+  padding: 12px 25px;
+  background: linear-gradient(120deg, #e58bd1, #9d6cda);
   color: white;
-  font-weight: bold;
+  font-weight: 750;
 }
+
+/* Kleine Bildschirme */
 
 @media (max-width: 370px) {
-  .info {
-    width: 91px;
-    padding: 9px 7px;
+  .widget-column {
+    width: 78px;
   }
-  .left { left: 6px; }
-  .right { right: 6px; }
-  .info .value { font-size: 12px; }
+  .widgets {
+    padding: 0 6px;
+  }
+  .widget {
+    min-height: 83px;
+    padding: 7px 5px;
+  }
+  .widget-value {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 26px;
+  }
+  .greeting {
+    font-size: 9px;
+  }
+}
+
+@media (max-height: 700px) {
+  .widgets {
+    top: 29%;
+  }
+  .widget-column {
+    gap: 10px;
+  }
+  .widget {
+    min-height: 75px;
+  }
+  .greeting {
+    top: 12%;
+  }
 }
 </style>
 </head>
 
 <body>
 <div class="app">
-  <div class="glow"></div>
 
-  <header class="top">
-    <div class="logo">YUNA ♡</div>
-    <div class="status">● ONLINE</div>
+  <div class="ambient"></div>
+
+  <!-- YUNA: Bilddatei yuna.png -->
+  <div class="character">
+    <img src="yuna.png" alt="YUNA – deine persönliche Assistentin">
+  </div>
+
+  <header class="header">
+    <div class="brand">
+      YUNA ✿
+      <small>YOUR PERSONAL AI</small>
+    </div>
+    <div class="online">
+      ● SYSTEM ONLINE
+      <span id="clock">--:--</span>
+    </div>
   </header>
 
-  <div class="welcome">
-    <h1>Hallo! Schön, dass du da bist.</h1>
-    <p>Ich bin bereit für deinen Tag ♡</p>
+  <div class="greeting">
+    ✧ DEINE PERSÖNLICHE ASSISTENTIN ✧
   </div>
 
-  <div class="character">
-    <img src="yuna.png" alt="YUNA"
-      onerror="this.style.display='none'; document.getElementById('placeholder').style.display='block';">
-    <div id="placeholder" class="character-placeholder" style="display:none">🌸</div>
+  <!-- Briefing-Benachrichtigung -->
+  <div class="briefing-notice" id="briefingNotice">
+    <div>
+      <strong>♡ Dein YUNA-Briefing ist bereit</strong>
+      <small>Ich habe Neuigkeiten für dich.</small>
+    </div>
+    <button onclick="openBriefing()">Ansehen</button>
   </div>
 
-  <div class="info left">
-    <div class="symbol">📈</div>
-    <div class="heading">BÖRSE</div>
-    <div class="value">Marktüberblick</div>
-    <div class="detail">Deine Märkte</div>
+  <!-- Linke Seite -->
+  <div class="widgets">
+    <div class="widget-column">
+
+      <button class="widget" onclick="openPage('Börse')">
+        <span class="widget-icon">📈</span>
+        <span class="widget-label">BÖRSE</span>
+        <span class="widget-value">Überblick</span>
+        <span class="widget-detail">Marktentwicklung</span>
+      </button>
+
+      <button class="widget" onclick="openPage('News')">
+        <span class="widget-icon">🌐</span>
+        <span class="widget-label">NEWS</span>
+        <span class="widget-value">Weltgeschehen</span>
+        <span class="widget-detail">Aktuelle Meldungen</span>
+      </button>
+
+    </div>
+
+    <!-- Rechte Seite -->
+    <div class="widget-column">
+
+      <button class="widget" onclick="changeShift()">
+        <span class="widget-icon">◷</span>
+        <span class="widget-label">SCHICHT</span>
+        <span class="widget-value" id="shiftValue">Früh</span>
+        <span class="widget-detail">Diese Woche</span>
+      </button>
+
+      <button class="widget" onclick="openPage('Workout')">
+        <span class="widget-icon">💪</span>
+        <span class="widget-label">WORKOUT</span>
+        <span class="widget-value" id="workoutValue">Heute</span>
+        <span class="widget-detail">Fitness</span>
+      </button>
+
+    </div>
   </div>
 
-  <div class="info left">
-    <div class="symbol">📰</div>
-    <div class="heading">NEWS</div>
-    <div class="value">Weltgeschehen</div>
-    <div class="detail">Aktuelle Meldungen</div>
-  </div>
-
-  <div class="info right">
-    <div class="symbol">🕒</div>
-    <div class="heading">SCHICHT</div>
-    <div class="value" id="shift">Früh</div>
-    <div class="detail">Diese Woche</div>
-  </div>
-
-  <div class="info right">
-    <div class="symbol">💪</div>
-    <div class="heading">WORKOUT</div>
-    <div class="value">Training</div>
-    <div class="detail">Dein Fitnessbereich</div>
-  </div>
-
-  <nav class="bottom">
-    <button class="nav" onclick="showPage('Börse')">
-      <span>📈</span>Börse
+  <!-- Navigation -->
+  <nav class="navigation">
+    <button class="nav-item" onclick="openPage('Börse')">
+      <span class="nav-icon">⌁</span>
+      Börse
     </button>
-    <button class="nav" onclick="showPage('Fitness')">
-      <span>💪</span>Fitness
+
+    <button class="nav-item" onclick="openPage('Fitness')">
+      <span class="nav-icon">♧</span>
+      Fitness
     </button>
-    <button class="nav home active" onclick="showPage('Home')">
-      <span>⌂</span>Home
+
+    <button class="nav-item home active" onclick="goHome()">
+      <span class="nav-icon">⌂</span>
+      Home
     </button>
-    <button class="nav" onclick="showPage('Ernährung')">
-      <span>🥗</span>Ernährung
+
+    <button class="nav-item" onclick="openPage('Ernährung')">
+      <span class="nav-icon">♡</span>
+      Ernährung
     </button>
-    <button class="nav" onclick="showPage('Mehr')">
-      <span>☰</span>Mehr
+
+    <button class="nav-item" onclick="openPage('Mehr')">
+      <span class="nav-icon">☰</span>
+      Mehr
     </button>
   </nav>
 
+  <!-- Präsentationsansicht -->
   <section class="presentation" id="presentation">
-    <div>
-      <h2 id="presentationTitle">Dein Tagesbriefing</h2>
-      <p id="presentationText">Hier wird YUNA dir später deine Informationen präsentieren.</p>
-      <button onclick="closePresentation()">Zurück</button>
+    <div class="presentation-content">
+      <div class="presentation-tag">YUNA PRESENTATION MODE</div>
+      <h2 id="presentationTitle">Dein Briefing ♡</h2>
+      <p id="presentationText">
+        Hier präsentiert YUNA später deine persönlichen Informationen.
+      </p>
+      <button class="presentation-close" onclick="goHome()">
+        Zurück zu Home
+      </button>
     </div>
   </section>
+
 </div>
 
 <script>
-function showPage(name) {
-  if (name === "Home") return;
+/* Uhr */
+
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("de-DE", {
+      hour: "2-digit",
+      minute: "2-digit"
+    });
+}
+
+updateClock();
+setInterval(updateClock, 30000);
+
+/* Schicht */
+
+const shifts = ["Früh", "Spät", "Nacht", "Frei"];
+
+let currentShift = localStorage.getItem("yunaShift") || "Früh";
+
+function renderShift() {
+  document.getElementById("shiftValue").textContent = currentShift;
+}
+
+function changeShift() {
+  const index = shifts.indexOf(currentShift);
+  currentShift = shifts[(index + 1) % shifts.length];
+  localStorage.setItem("yunaShift", currentShift);
+  renderShift();
+}
+
+renderShift();
+
+/* Workout-Status */
+
+function setWorkoutStatus(status) {
+  document.getElementById("workoutValue").textContent = status;
+}
+
+/* Seiten und Präsentationen */
+
+function openPage(name) {
   document.getElementById("presentationTitle").textContent = name;
   document.getElementById("presentationText").textContent =
-    "Dieser Bereich wird im nächsten Entwicklungsschritt eingerichtet.";
-  document.getElementById("presentation").classList.add("show");
+    "Dieser Bereich wird im nächsten Entwicklungsschritt mit deinen persönlichen Daten und Funktionen verbunden.";
+  document.getElementById("presentation").classList.add("visible");
 }
 
-function closePresentation() {
-  document.getElementById("presentation").classList.remove("show");
+function openBriefing() {
+  document.getElementById("briefingNotice").classList.remove("visible");
+  document.getElementById("presentationTitle").textContent =
+    "Dein persönliches Briefing ♡";
+  document.getElementById("presentationText").textContent =
+    "Hier erscheinen später deine Nachrichten, Börsenentwicklungen, K-Pop-News und Technologie-Updates.";
+  document.getElementById("presentation").classList.add("visible");
+}
+
+function goHome() {
+  document.getElementById("presentation").classList.remove("visible");
+}
+
+/* Zum Testen einer Briefing-Benachrichtigung:
+   showBriefingNotice();
+*/
+
+function showBriefingNotice() {
+  document.getElementById("briefingNotice").classList.add("visible");
 }
 </script>
+
 </body>
 </html>
-
