@@ -1704,6 +1704,515 @@ function deleteCalendarEvent(id) {
 function showBriefingNotice() {
   document.getElementById("briefingNotice").classList.add("visible");
 }
+
+// ==========================================
+// YUNA FITNESS – DATEN UND FUNKTIONEN
+// ==========================================
+
+const FITNESS_STORAGE_KEY = "yunaFitnessData";
+
+function getFitnessData() {
+  try {
+    return JSON.parse(localStorage.getItem(FITNESS_STORAGE_KEY)) || {
+      weights: [],
+      steps: {},
+      workouts: {},
+      diary: []
+    };
+  } catch (error) {
+    return {
+      weights: [],
+      steps: {},
+      workouts: {},
+      diary: []
+    };
+  }
+}
+
+function saveFitnessData(data) {
+  localStorage.setItem(FITNESS_STORAGE_KEY, JSON.stringify(data));
+}
+
+function fitnessToday() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function fitnessFormatDate(dateString) {
+  return new Date(dateString + "T12:00:00").toLocaleDateString("de-DE", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric"
+  });
+}
+
+// ==========================================
+// GEWICHT
+// ==========================================
+
+function saveFitnessWeight(value) {
+  const weight = Number(value);
+
+  if (!Number.isFinite(weight) || weight <= 0 || weight > 500) {
+    alert("Bitte gib ein gültiges Gewicht ein.");
+    return;
+  }
+
+  const data = getFitnessData();
+  const today = fitnessToday();
+
+  const existing = data.weights.find(entry => entry.date === today);
+
+  if (existing) {
+    existing.value = weight;
+  } else {
+    data.weights.push({
+      date: today,
+      value: weight
+    });
+  }
+
+  data.weights.sort((a, b) => a.date.localeCompare(b.date));
+  saveFitnessData(data);
+  renderFitnessPage();
+}
+
+function getLatestFitnessWeight() {
+  const data = getFitnessData();
+  if (!data.weights.length) return null;
+  return data.weights[data.weights.length - 1].value;
+}
+
+function getFitnessWeightChange() {
+  const data = getFitnessData();
+  if (data.weights.length < 2) return null;
+
+  const first = data.weights[0].value;
+  const latest = data.weights[data.weights.length - 1].value;
+
+  return Number((latest - first).toFixed(1));
+}
+
+// ==========================================
+// SCHRITTE
+// ==========================================
+
+function saveFitnessSteps(value) {
+  const steps = Number(value);
+
+  if (!Number.isInteger(steps) || steps < 0 || steps > 200000) {
+    alert("Bitte gib eine gültige Schrittzahl ein.");
+    return;
+  }
+
+  const data = getFitnessData();
+  data.steps[fitnessToday()] = steps;
+
+  saveFitnessData(data);
+  renderFitnessPage();
+}
+
+function getTodayFitnessSteps() {
+  const data = getFitnessData();
+  return data.steps[fitnessToday()] ?? 0;
+}
+
+// ==========================================
+// WORKOUT UND TRAININGSSERIE
+// ==========================================
+
+function setFitnessWorkoutCompleted(completed) {
+  const data = getFitnessData();
+  data.workouts[fitnessToday()] = Boolean(completed);
+
+  saveFitnessData(data);
+  renderFitnessPage();
+}
+
+function isFitnessWorkoutCompleted(date = fitnessToday()) {
+  const data = getFitnessData();
+  return data.workouts[date] === true;
+}
+
+function getFitnessStreak() {
+  const data = getFitnessData();
+  let streak = 0;
+  const date = new Date();
+
+  // Eine Serie bleibt bis zum Ende des Folgetages erhalten.
+  if (!data.workouts[fitnessToday()]) {
+    date.setDate(date.getDate() - 1);
+  }
+
+  while (true) {
+    const key = [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0")
+    ].join("-");
+
+    if (data.workouts[key] !== true) break;
+
+    streak++;
+    date.setDate(date.getDate() - 1);
+  }
+
+  return streak;
+}
+
+// ==========================================
+// TRAININGSTAGEBUCH
+// ==========================================
+
+function addFitnessDiaryEntry(entry) {
+  const data = getFitnessData();
+
+  const newEntry = {
+    id: "fitness-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8),
+    date: fitnessToday(),
+    exercise: String(entry.exercise || "").trim(),
+    sets: entry.sets ?? "",
+    reps: entry.reps ?? "",
+    weight: entry.weight ?? "",
+    duration: entry.duration ?? "",
+    unit: entry.unit || "kg",
+    notes: String(entry.notes || "").trim()
+  };
+
+  if (!newEntry.exercise) {
+    alert("Bitte gib eine Übung oder einen Eintrag ein.");
+    return;
+  }
+
+  data.diary.push(newEntry);
+  data.diary.sort((a, b) => b.date.localeCompare(a.date));
+
+  saveFitnessData(data);
+  renderFitnessPage();
+}
+
+function updateFitnessDiaryEntry(id, changes) {
+  const data = getFitnessData();
+  const entry = data.diary.find(item => item.id === id);
+
+  if (!entry) return;
+
+  Object.assign(entry, changes);
+  saveFitnessData(data);
+  renderFitnessPage();
+}
+
+function deleteFitnessDiaryEntry(id) {
+  if (!confirm("Diesen Tagebucheintrag wirklich löschen?")) return;
+
+  const data = getFitnessData();
+  data.diary = data.diary.filter(item => item.id !== id);
+
+  saveFitnessData(data);
+  renderFitnessPage();
+}
+
+// ==========================================
+// FORTSCHRITTSVERGLEICH
+// ==========================================
+
+function getFitnessProgress(exerciseName) {
+  const data = getFitnessData();
+
+  const entries = data.diary
+    .filter(entry =>
+      entry.exercise.toLowerCase() === exerciseName.toLowerCase()
+    )
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  if (entries.length < 2) return null;
+
+  return {
+    first: entries[0],
+    latest: entries[entries.length - 1],
+    count: entries.length
+  };
+}
+
+// ==========================================
+// MONATSARCHIV
+// ==========================================
+
+function getFitnessArchive() {
+  const data = getFitnessData();
+  const archive = {};
+
+  data.diary.forEach(entry => {
+    const month = entry.date.slice(0, 7);
+
+    if (!archive[month]) archive[month] = [];
+    archive[month].push(entry);
+  });
+
+  Object.keys(archive).forEach(month => {
+    archive[month].sort((a, b) => b.date.localeCompare(a.date));
+  });
+
+  return archive;
+}
+
+function getFitnessMonthName(monthString) {
+  const [year, month] = monthString.split("-").map(Number);
+
+  return new Date(year, month - 1, 1).toLocaleDateString("de-DE", {
+    month: "long",
+    year: "numeric"
+  });
+}
+
+// ==========================================
+// FITNESS-SEITE
+// ==========================================
+
+function renderFitnessPage() {
+  const body = document.getElementById("presentationBody");
+  if (!body) return;
+
+  const data = getFitnessData();
+  const latestWeight = getLatestFitnessWeight();
+  const weightChange = getFitnessWeightChange();
+  const todaySteps = getTodayFitnessSteps();
+  const streak = getFitnessStreak();
+  const completed = isFitnessWorkoutCompleted();
+
+  const diary = [...data.diary].sort((a, b) =>
+    b.date.localeCompare(a.date)
+  );
+
+  const archive = getFitnessArchive();
+
+  const weightHistory = [...data.weights].reverse();
+
+  body.innerHTML = `
+    <div class="fitness-page">
+
+      <section class="fitness-section">
+        <h3>⚖️ Gewicht</h3>
+
+        <div class="fitness-stat">
+          <strong>${latestWeight === null ? "Noch kein Wert" : latestWeight.toFixed(1) + " kg"}</strong>
+          <span>Aktuelles Gewicht</span>
+        </div>
+
+        <p>
+          ${weightChange === null
+            ? "Trage dein Gewicht ein, um deinen Fortschritt zu verfolgen."
+            : "Veränderung seit der ersten Messung: " +
+              (weightChange > 0 ? "+" : "") + weightChange + " kg"}
+        </p>
+
+        <div class="fitness-input-row">
+          <input id="fitnessWeightInput"
+            type="number" step="0.1" min="1" max="500"
+            placeholder="Gewicht in kg">
+          <button onclick="saveFitnessWeight(document.getElementById('fitnessWeightInput').value)">
+            Speichern
+          </button>
+        </div>
+
+        <h4>Gewichtsverlauf</h4>
+        <div class="fitness-history">
+          ${weightHistory.length
+            ? weightHistory.map(item => `
+              <div class="fitness-history-row">
+                <span>${fitnessFormatDate(item.date)}</span>
+                <strong>${Number(item.value).toFixed(1)} kg</strong>
+              </div>
+            `).join("")
+            : "<p>Noch keine Messungen vorhanden.</p>"}
+        </div>
+      </section>
+
+      <section class="fitness-section">
+        <h3>👟 Schritte</h3>
+
+        <div class="fitness-stat">
+          <strong>${todaySteps.toLocaleString("de-DE")}</strong>
+          <span>Schritte heute</span>
+        </div>
+
+        <div class="fitness-input-row">
+          <input id="fitnessStepsInput"
+            type="number" min="0" max="200000"
+            placeholder="Schritte eintragen">
+          <button onclick="saveFitnessSteps(document.getElementById('fitnessStepsInput').value)">
+            Speichern
+          </button>
+        </div>
+      </section>
+
+      <section class="fitness-section">
+        <h3>🏋️ Workout</h3>
+
+        <div class="fitness-stat">
+          <strong>${completed ? "Abgeschlossen ✓" : "Noch offen"}</strong>
+          <span>Heutiges Training</span>
+        </div>
+
+        <div class="fitness-button-row">
+          <button onclick="setFitnessWorkoutCompleted(true)">
+            ✓ Abgeschlossen
+          </button>
+          <button onclick="setFitnessWorkoutCompleted(false)">
+            Zurücksetzen
+          </button>
+        </div>
+
+        <p>🔥 Trainingsserie: <strong>${streak} Tage</strong></p>
+      </section>
+
+      <section class="fitness-section">
+        <h3>📖 Trainingstagebuch</h3>
+        <p>Halte Übungen, Gewichte, Wiederholungen und persönliche Erfolge fest.</p>
+
+        <input id="fitnessExerciseInput"
+          type="text" placeholder="Übung oder Eintrag">
+
+        <div class="fitness-input-row">
+          <input id="fitnessSetsInput" type="number" min="0" placeholder="Sätze">
+          <input id="fitnessRepsInput" type="text" placeholder="Wdh.">
+        </div>
+
+        <div class="fitness-input-row">
+          <input id="fitnessDiaryWeightInput"
+            type="number" step="0.1" min="0" placeholder="Gewicht">
+          <select id="fitnessUnitInput">
+            <option value="kg">kg</option>
+            <option value="Sekunden">Sekunden</option>
+            <option value="Minuten">Minuten</option>
+            <option value="Meter">Meter</option>
+            <option value="km">km</option>
+          </select>
+        </div>
+
+        <input id="fitnessDurationInput"
+          type="text" placeholder="Dauer (optional)">
+
+        <textarea id="fitnessNotesInput"
+          placeholder="Notizen, Erfolge oder persönliche Bestleistungen..."></textarea>
+
+        <button onclick="submitFitnessDiaryEntry()">
+          Eintrag speichern
+        </button>
+
+        <h4>Letzte Einträge</h4>
+
+        <div class="fitness-history">
+          ${diary.length
+            ? diary.map(entry => `
+              <article class="fitness-diary-entry">
+                <strong>${escapeFitnessText(entry.exercise)}</strong>
+                <small>${fitnessFormatDate(entry.date)}</small>
+                <p>
+                  ${entry.sets ? escapeFitnessText(entry.sets) + " Sätze · " : ""}
+                  ${entry.reps ? escapeFitnessText(entry.reps) + " Wdh. · " : ""}
+                  ${entry.weight !== "" ? escapeFitnessText(entry.weight) + " " + escapeFitnessText(entry.unit) : ""}
+                  ${entry.duration ? " · " + escapeFitnessText(entry.duration) : ""}
+                </p>
+                ${entry.notes ? "<p>" + escapeFitnessText(entry.notes) + "</p>" : ""}
+                <div class="fitness-button-row">
+                  <button onclick="editFitnessDiaryEntry('${entry.id}')">Bearbeiten</button>
+                  <button onclick="deleteFitnessDiaryEntry('${entry.id}')">Löschen</button>
+                </div>
+              </article>
+            `).join("")
+            : "<p>Dein Tagebuch ist noch leer.</p>"}
+        </div>
+      </section>
+
+      <section class="fitness-section">
+        <h3>🗂️ Monatsarchiv</h3>
+        ${Object.keys(archive).sort().reverse().length
+          ? Object.keys(archive).sort().reverse().map(month => `
+            <details class="fitness-archive">
+              <summary>${escapeFitnessText(getFitnessMonthName(month))} (${archive[month].length})</summary>
+              ${archive[month].map(entry => `
+                <div class="fitness-history-row">
+                  <span>${fitnessFormatDate(entry.date)} – ${escapeFitnessText(entry.exercise)}</span>
+                  <strong>${entry.weight !== "" ? escapeFitnessText(entry.weight) + " " + escapeFitnessText(entry.unit) : ""}</strong>
+                </div>
+              `).join("")}
+            </details>
+          `).join("")
+          : "<p>Noch keine archivierten Einträge.</p>"}
+      </section>
+
+    </div>
+  `;
+}
+
+// ==========================================
+// TAGEBUCH-EINGABE UND BEARBEITUNG
+// ==========================================
+
+function submitFitnessDiaryEntry() {
+  addFitnessDiaryEntry({
+    exercise: document.getElementById("fitnessExerciseInput").value,
+    sets: document.getElementById("fitnessSetsInput").value,
+    reps: document.getElementById("fitnessRepsInput").value,
+    weight: document.getElementById("fitnessDiaryWeightInput").value,
+    unit: document.getElementById("fitnessUnitInput").value,
+    duration: document.getElementById("fitnessDurationInput").value,
+    notes: document.getElementById("fitnessNotesInput").value
+  });
+}
+
+function editFitnessDiaryEntry(id) {
+  const data = getFitnessData();
+  const entry = data.diary.find(item => item.id === id);
+
+  if (!entry) return;
+
+  const exercise = prompt("Übung / Eintrag:", entry.exercise);
+  if (exercise === null) return;
+
+  const sets = prompt("Sätze:", entry.sets);
+  if (sets === null) return;
+
+  const reps = prompt("Wiederholungen:", entry.reps);
+  if (reps === null) return;
+
+  const weight = prompt("Gewicht / Messwert:", entry.weight);
+  if (weight === null) return;
+
+  const duration = prompt("Dauer:", entry.duration);
+  if (duration === null) return;
+
+  const notes = prompt("Notizen:", entry.notes);
+  if (notes === null) return;
+
+  updateFitnessDiaryEntry(id, {
+    exercise: exercise.trim() || entry.exercise,
+    sets,
+    reps,
+    weight,
+    duration,
+    notes
+  });
+}
+
+// ==========================================
+// SICHERE TEXTANZEIGE
+// ==========================================
+
+function escapeFitnessText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+ 
 </script>
 
 </body>
