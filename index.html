@@ -885,6 +885,444 @@ box-shadow:
   }
 }
 
+/* ==========================================
+   YUNA FITNESS – CYBER GYM
+========================================== */
+
+.fitness-page {
+  position: relative;
+  width: 100%;
+  height: min(680px, calc(100dvh - 125px));
+  min-height: 480px;
+  overflow: hidden;
+  border: 1px solid rgba(226,130,255,.4);
+  border-radius: 25px;
+  background:
+    radial-gradient(ellipse at 50% 30%,rgba(128,48,150,.4),transparent 58%),
+    linear-gradient(160deg,#21152f,#090b18 75%);
+  box-shadow: 0 0 35px rgba(190,65,255,.2),inset 0 0 35px rgba(170,80,255,.12);
+  text-align: left;
+}
+
+.fitness-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg,transparent 49.5%,rgba(220,120,255,.12) 50%,transparent 50.5%),
+    linear-gradient(0deg,transparent 49.5%,rgba(220,120,255,.1) 50%,transparent 50.5%);
+  background-size: 45px 45px;
+  opacity: .25;
+}
+
+.fitness-header {
+  position: relative;
+  z-index: 3;
+  padding: 18px 15px 10px;
+}
+
+.fitness-header small {
+  color: #d78aff;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+.fitness-header h3 {
+  margin-top: 5px;
+  color: #fff1ff;
+  font-size: 22px;
+  text-shadow: 0 0 15px #d65aff;
+}
+
+.fitness-room {
+  position: absolute;
+  inset: 95px 0 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg,transparent 55%,rgba(190,75,255,.1)),
+    repeating-linear-gradient(90deg,transparent 0 45px,rgba(210,130,255,.08) 46px 47px);
+}
+
+.fitness-window {
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  right: 12%;
+  height: 35%;
+  border: 1px solid rgba(205,125,255,.5);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg,rgba(20,25,55,.25),rgba(90,35,130,.25)),
+    repeating-linear-gradient(90deg,transparent 0 28px,rgba(210,130,255,.25) 29px 30px);
+  box-shadow: 0 0 25px rgba(190,70,255,.2);
+}
+
+.fitness-window::after {
+  content: "";
+  position: absolute;
+  inset: 35% 0 0;
+  background: linear-gradient(transparent,rgba(15,10,30,.8));
+}
+
+.fitness-equipment {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: 23%;
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  opacity: .65;
+}
+
+.fitness-machine {
+  font-size: 48px;
+  filter: drop-shadow(0 0 12px rgba(204,100,255,.65));
+}
+
+.fitness-floor {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: -5%;
+  height: 38%;
+  transform: perspective(220px) rotateX(48deg);
+  transform-origin: bottom;
+  background:
+    repeating-linear-gradient(90deg,rgba(200,100,255,.16) 0 1px,transparent 1px 45px),
+    repeating-linear-gradient(0deg,rgba(200,100,255,.16) 0 1px,transparent 1px 35px);
+  box-shadow: 0 -15px 35px rgba(180,65,255,.12);
+}
+
+/* Kleine Steuerelemente */
+
+.fitness-panel {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2,88px);
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 12px;
+}
+
+.fitness-tile {
+  width: 88px;
+  height: 76px;
+  min-height: 76px;
+  padding: 5px 3px;
+  border: 1px solid rgba(225,140,255,.85);
+  border-radius: 14px;
+  background: linear-gradient(145deg,rgba(85,35,115,.85),rgba(15,15,32,.93));
+  box-shadow: 0 0 8px rgba(210,85,255,.3),inset 0 0 12px rgba(210,100,255,.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: white;
+  transition: .2s ease;
+}
+
+.fitness-tile:active {
+  transform: scale(.95);
+  box-shadow: 0 0 20px rgba(255,100,255,.7);
+}
+
+.fitness-tile span {
+  font-size: 19px;
+  filter: drop-shadow(0 0 7px #d85cff);
+}
+
+.fitness-tile strong {
+  font-size: 10px;
+}
+
+.fitness-tile small {
+  color: #d9b4f0;
+  font-size: 8px;
+}
+
+.fitness-status {
+  position: relative;
+  z-index: 3;
+  margin: 0 14px;
+  padding: 10px;
+  border: 1px solid rgba(200,130,255,.35);
+  border-radius: 13px;
+  background: rgba(15,10,30,.8);
+  color: #e8caff;
+  text-align: center;
+  font-size: 10px;
+}
+
+/* ORANGE-SCHWARZE FENSTER */
+
+.fitness-modal {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  background: rgba(0,0,0,.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.fitness-modal-content {
+  position: relative;
+  width: 100%;
+  max-height: 92%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px 15px 20px;
+  border: 1px solid rgba(255,145,35,.65);
+  border-radius: 21px;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(255,125,20,.14),transparent 48%),
+    linear-gradient(160deg,#17130f,#080808 75%);
+  box-shadow: 0 0 25px rgba(255,125,20,.2),inset 0 0 25px rgba(255,125,20,.06);
+  color: #f5eee7;
+  scrollbar-width: thin;
+  scrollbar-color: #e87920 #15110e;
+}
+
+.fitness-modal-content h3 {
+  margin: 5px 35px 18px 0;
+  color: #ff9a36;
+  font-size: 21px;
+  text-shadow: 0 0 12px rgba(255,125,20,.35);
+}
+
+.fitness-modal-content h4 {
+  margin: 20px 0 10px;
+  color: #ffad58;
+  font-size: 14px;
+}
+
+.fitness-modal-content p {
+  color: #c9c0b7;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.fitness-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border: 1px solid rgba(255,145,35,.55);
+  border-radius: 50%;
+  background: #21160e;
+  color: #ff9a36;
+  font-size: 16px;
+}
+
+.fitness-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 12px 0;
+  padding: 17px;
+  border: 1px solid rgba(255,145,35,.35);
+  border-radius: 14px;
+  background: linear-gradient(135deg,rgba(255,125,20,.12),rgba(20,15,10,.8));
+  box-shadow: inset 0 0 15px rgba(255,125,20,.05);
+}
+
+.fitness-stat strong {
+  color: #ff9a36;
+  font-size: 27px;
+  text-shadow: 0 0 12px rgba(255,125,20,.3);
+}
+
+.fitness-stat span {
+  color: #b9a99a;
+  font-size: 11px;
+}
+
+.fitness-modal-content input,
+.fitness-modal-content select,
+.fitness-modal-content textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid rgba(255,145,35,.3);
+  border-radius: 10px;
+  outline: none;
+  background: #15120f;
+  color: #fff;
+  font-size: 13px;
+}
+
+.fitness-modal-content input:focus,
+.fitness-modal-content select:focus,
+.fitness-modal-content textarea:focus {
+  border-color: #ff922e;
+  box-shadow: 0 0 10px rgba(255,125,20,.18);
+}
+
+.fitness-modal-content textarea {
+  min-height: 85px;
+  resize: vertical;
+}
+
+.fitness-input-row,
+.fitness-button-row {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.fitness-input-row > *,
+.fitness-button-row > * {
+  flex: 1;
+  min-width: 0;
+}
+
+.fitness-modal-content button:not(.fitness-close) {
+  padding: 11px 12px;
+  border: 1px solid rgba(255,145,35,.55);
+  border-radius: 10px;
+  background: linear-gradient(135deg,#a94c13,#54270e);
+  color: #fff4e8;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 0 10px rgba(255,125,20,.12);
+}
+
+.fitness-history {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.fitness-history-row,
+.fitness-diary-entry,
+.fitness-archive {
+  padding: 11px;
+  border: 1px solid rgba(255,145,35,.2);
+  border-radius: 11px;
+  background: rgba(255,125,20,.045);
+}
+
+.fitness-history-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.fitness-history-row strong,
+.fitness-diary-entry strong {
+  color: #ffad58;
+}
+
+.fitness-diary-entry small {
+  display: block;
+  margin-top: 5px;
+  color: #a99a8c;
+  font-size: 10px;
+}
+
+.fitness-diary-entry p {
+  margin: 7px 0;
+}
+
+.fitness-archive summary {
+  color: #ffad58;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.fitness-archive .fitness-history-row {
+  margin-top: 8px;
+}
+
+/* Gewichtsdiagramm */
+
+.fitness-chart-box {
+  margin-top: 14px;
+  padding: 13px 10px;
+  border: 1px solid rgba(255,145,35,.3);
+  border-radius: 14px;
+  background: linear-gradient(145deg,rgba(255,125,20,.09),rgba(10,10,10,.8));
+  box-shadow: inset 0 0 18px rgba(255,125,20,.04);
+}
+
+.fitness-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #ffad58;
+  font-size: 12px;
+}
+
+.fitness-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  overflow: visible;
+}
+
+.fitness-chart-point {
+  cursor: pointer;
+  filter: drop-shadow(0 0 5px #ff8c28);
+}
+
+.fitness-selected-point {
+  min-height: 20px;
+  margin-top: 8px;
+  color: #ffad58 !important;
+  font-size: 11px !important;
+}
+
+.fitness-chart-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #a99a8c;
+  font-size: 9px;
+}
+
+.fitness-empty-chart {
+  padding: 25px 10px;
+  color: #a99a8c;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* iPhone */
+
+@media (max-height:740px) {
+  .fitness-page {
+    min-height: 0;
+  }
+
+  .fitness-header {
+    padding-top: 12px;
+  }
+
+  .fitness-panel {
+    gap: 9px;
+    padding-top: 10px;
+  }
+
+  .fitness-tile {
+    height: 70px;
+    min-height: 70px;
+  }
+}
+
 </style>
 </head>
 
@@ -1973,182 +2411,401 @@ function getFitnessMonthName(monthString) {
 // FITNESS-SEITE
 // ==========================================
 
+
 function renderFitnessPage() {
   const body = document.getElementById("presentationBody");
   if (!body) return;
 
   const data = getFitnessData();
   const latestWeight = getLatestFitnessWeight();
-  const weightChange = getFitnessWeightChange();
   const todaySteps = getTodayFitnessSteps();
   const streak = getFitnessStreak();
   const completed = isFitnessWorkoutCompleted();
 
-  const diary = [...data.diary].sort((a, b) =>
-    b.date.localeCompare(a.date)
-  );
-
-  const archive = getFitnessArchive();
-
-  const weightHistory = [...data.weights].reverse();
-
   body.innerHTML = `
     <div class="fitness-page">
+      <div class="fitness-header">
+        <h2>FITNESS CENTER</h2>
+        <p>YOUR PERSONAL TRAINING SPACE</p>
+      </div>
 
-      <section class="fitness-section">
-        <h3>⚖️ Gewicht</h3>
-
-        <div class="fitness-stat">
-          <strong>${latestWeight === null ? "Noch kein Wert" : latestWeight.toFixed(1) + " kg"}</strong>
-          <span>Aktuelles Gewicht</span>
+      <div class="fitness-room">
+        <div class="fitness-window"></div>
+        <div class="fitness-equipment">
+          <div class="fitness-machine">🏋️</div>
+          <div class="fitness-machine">🚴</div>
+          <div class="fitness-machine">🏃</div>
         </div>
+        <div class="fitness-floor"></div>
+      </div>
 
-        <p>
-          ${weightChange === null
-            ? "Trage dein Gewicht ein, um deinen Fortschritt zu verfolgen."
-            : "Veränderung seit der ersten Messung: " +
-              (weightChange > 0 ? "+" : "") + weightChange + " kg"}
-        </p>
-
-        <div class="fitness-input-row">
-          <input id="fitnessWeightInput"
-            type="number" step="0.1" min="1" max="500"
-            placeholder="Gewicht in kg">
-          <button onclick="saveFitnessWeight(document.getElementById('fitnessWeightInput').value)">
-            Speichern
-          </button>
-        </div>
-
-        <h4>Gewichtsverlauf</h4>
-        <div class="fitness-history">
-          ${weightHistory.length
-            ? weightHistory.map(item => `
-              <div class="fitness-history-row">
-                <span>${fitnessFormatDate(item.date)}</span>
-                <strong>${Number(item.value).toFixed(1)} kg</strong>
-              </div>
-            `).join("")
-            : "<p>Noch keine Messungen vorhanden.</p>"}
-        </div>
-      </section>
-
-      <section class="fitness-section">
-        <h3>👟 Schritte</h3>
-
-        <div class="fitness-stat">
-          <strong>${todaySteps.toLocaleString("de-DE")}</strong>
-          <span>Schritte heute</span>
-        </div>
-
-        <div class="fitness-input-row">
-          <input id="fitnessStepsInput"
-            type="number" min="0" max="200000"
-            placeholder="Schritte eintragen">
-          <button onclick="saveFitnessSteps(document.getElementById('fitnessStepsInput').value)">
-            Speichern
-          </button>
-        </div>
-      </section>
-
-      <section class="fitness-section">
-        <h3>🏋️ Workout</h3>
-
-        <div class="fitness-stat">
-          <strong>${completed ? "Abgeschlossen ✓" : "Noch offen"}</strong>
-          <span>Heutiges Training</span>
-        </div>
-
-        <div class="fitness-button-row">
-          <button onclick="setFitnessWorkoutCompleted(true)">
-            ✓ Abgeschlossen
-          </button>
-          <button onclick="setFitnessWorkoutCompleted(false)">
-            Zurücksetzen
-          </button>
-        </div>
-
-        <p>🔥 Trainingsserie: <strong>${streak} Tage</strong></p>
-      </section>
-
-      <section class="fitness-section">
-        <h3>📖 Trainingstagebuch</h3>
-        <p>Halte Übungen, Gewichte, Wiederholungen und persönliche Erfolge fest.</p>
-
-        <input id="fitnessExerciseInput"
-          type="text" placeholder="Übung oder Eintrag">
-
-        <div class="fitness-input-row">
-          <input id="fitnessSetsInput" type="number" min="0" placeholder="Sätze">
-          <input id="fitnessRepsInput" type="text" placeholder="Wdh.">
-        </div>
-
-        <div class="fitness-input-row">
-          <input id="fitnessDiaryWeightInput"
-            type="number" step="0.1" min="0" placeholder="Gewicht">
-          <select id="fitnessUnitInput">
-            <option value="kg">kg</option>
-            <option value="Sekunden">Sekunden</option>
-            <option value="Minuten">Minuten</option>
-            <option value="Meter">Meter</option>
-            <option value="km">km</option>
-          </select>
-        </div>
-
-        <input id="fitnessDurationInput"
-          type="text" placeholder="Dauer (optional)">
-
-        <textarea id="fitnessNotesInput"
-          placeholder="Notizen, Erfolge oder persönliche Bestleistungen..."></textarea>
-
-        <button onclick="submitFitnessDiaryEntry()">
-          Eintrag speichern
+      <div class="fitness-panel">
+        <button class="fitness-tile" onclick="openFitnessPanel('weight')">
+          <span>⚖️</span>
+          <strong>GEWICHT</strong>
+          <small>${latestWeight === null ? "Noch kein Wert" : latestWeight.toFixed(1) + " kg"}</small>
         </button>
 
-        <h4>Letzte Einträge</h4>
+        <button class="fitness-tile" onclick="openFitnessPanel('steps')">
+          <span>👟</span>
+          <strong>SCHRITTE</strong>
+          <small>${Number(todaySteps).toLocaleString("de-DE")}</small>
+        </button>
 
-        <div class="fitness-history">
-          ${diary.length
-            ? diary.map(entry => `
-              <article class="fitness-diary-entry">
-                <strong>${escapeFitnessText(entry.exercise)}</strong>
-                <small>${fitnessFormatDate(entry.date)}</small>
-                <p>
-                  ${entry.sets ? escapeFitnessText(entry.sets) + " Sätze · " : ""}
-                  ${entry.reps ? escapeFitnessText(entry.reps) + " Wdh. · " : ""}
-                  ${entry.weight !== "" ? escapeFitnessText(entry.weight) + " " + escapeFitnessText(entry.unit) : ""}
-                  ${entry.duration ? " · " + escapeFitnessText(entry.duration) : ""}
-                </p>
-                ${entry.notes ? "<p>" + escapeFitnessText(entry.notes) + "</p>" : ""}
-                <div class="fitness-button-row">
-                  <button onclick="editFitnessDiaryEntry('${entry.id}')">Bearbeiten</button>
-                  <button onclick="deleteFitnessDiaryEntry('${entry.id}')">Löschen</button>
-                </div>
-              </article>
-            `).join("")
-            : "<p>Dein Tagebuch ist noch leer.</p>"}
+        <button class="fitness-tile" onclick="openFitnessPanel('workout')">
+          <span>💪</span>
+          <strong>WORKOUT</strong>
+          <small>${completed ? "Abgeschlossen" : "Offen"}</small>
+        </button>
+
+        <button class="fitness-tile" onclick="openFitnessPanel('diary')">
+          <span>📓</span>
+          <strong>TAGEBUCH</strong>
+          <small>Training dokumentieren</small>
+        </button>
+
+        <button class="fitness-tile" onclick="openFitnessPanel('archive')">
+          <span>🗂️</span>
+          <strong>ARCHIV</strong>
+          <small>${data.diary.length} Einträge</small>
+        </button>
+      </div>
+
+      <div id="fitnessModal" class="fitness-modal" style="display:none">
+        <div class="fitness-modal-content">
+          <button class="fitness-close" onclick="closeFitnessPanel()">✕</button>
+          <div id="fitnessModalBody"></div>
         </div>
-      </section>
-
-      <section class="fitness-section">
-        <h3>🗂️ Monatsarchiv</h3>
-        ${Object.keys(archive).sort().reverse().length
-          ? Object.keys(archive).sort().reverse().map(month => `
-            <details class="fitness-archive">
-              <summary>${escapeFitnessText(getFitnessMonthName(month))} (${archive[month].length})</summary>
-              ${archive[month].map(entry => `
-                <div class="fitness-history-row">
-                  <span>${fitnessFormatDate(entry.date)} – ${escapeFitnessText(entry.exercise)}</span>
-                  <strong>${entry.weight !== "" ? escapeFitnessText(entry.weight) + " " + escapeFitnessText(entry.unit) : ""}</strong>
-                </div>
-              `).join("")}
-            </details>
-          `).join("")
-          : "<p>Noch keine archivierten Einträge.</p>"}
-      </section>
-
+      </div>
     </div>
   `;
 }
+
+// ==========================================
+// FITNESS-FENSTER ÖFFNEN UND SCHLIESSEN
+// ==========================================
+
+function openFitnessPanel(panel) {
+  const modal = document.getElementById("fitnessModal");
+  const content = document.getElementById("fitnessModalBody");
+  if (!modal || !content) return;
+
+  const data = getFitnessData();
+
+  if (panel === "weight") {
+    const latest = getLatestFitnessWeight();
+
+    content.innerHTML = `
+      <h2>GEWICHT</h2>
+      <div class="fitness-stat">
+        <strong>${latest === null ? "—" : latest.toFixed(1) + " kg"}</strong>
+        <span>Aktuelles Gewicht</span>
+      </div>
+
+      <div class="fitness-input-row">
+        <input id="fitnessWeightInput" type="number" step="0.1"
+          min="1" max="500" placeholder="Neues Gewicht in kg">
+        <button onclick="
+          const field = document.getElementById('fitnessWeightInput');
+          if (field && field.value) {
+            saveFitnessWeight(field.value);
+            openFitnessPanel('weight');
+          }
+        ">Speichern</button>
+      </div>
+
+      <h3>GEWICHTSVERLAUF</h3>
+      <div class="fitness-button-row">
+        <button onclick="fitnessWeightRange='7';openFitnessPanel('weight')">7 Tage</button>
+        <button onclick="fitnessWeightRange='30';openFitnessPanel('weight')">30 Tage</button>
+        <button onclick="fitnessWeightRange='180';openFitnessPanel('weight')">6 Monate</button>
+        <button onclick="fitnessWeightRange='all';openFitnessPanel('weight')">Alle</button>
+      </div>
+
+      <div class="fitness-chart-box">
+        ${buildFitnessWeightChart()}
+      </div>
+      <div id="fitnessSelectedPoint" class="fitness-selected-point">
+        Tippe auf einen Punkt der Kurve.
+      </div>
+
+      <div class="fitness-history">
+        ${[...data.weights].reverse().map(item => `
+          <div class="fitness-history-row">
+            <span>${fitnessFormatDate(item.date)}</span>
+            <strong>${Number(item.weight).toFixed(1)} kg</strong>
+          </div>
+        `).join("") || "<p>Noch keine Messwerte vorhanden.</p>"}
+      </div>
+    `;
+  }
+
+  if (panel === "steps") {
+    content.innerHTML = `
+      <h2>SCHRITTE</h2>
+      <div class="fitness-stat">
+        <strong>${Number(getTodayFitnessSteps()).toLocaleString("de-DE")}</strong>
+        <span>Heutige Schritte</span>
+      </div>
+
+      <div class="fitness-input-row">
+        <input id="fitnessStepsInput" type="number" min="0"
+          placeholder="Schritte eingeben">
+        <button onclick="
+          const field = document.getElementById('fitnessStepsInput');
+          if (field && field.value !== '') {
+            saveFitnessSteps(field.value);
+            openFitnessPanel('steps');
+          }
+        ">Speichern</button>
+      </div>
+    `;
+  }
+
+  if (panel === "workout") {
+    const completed = isFitnessWorkoutCompleted();
+
+    content.innerHTML = `
+      <h2>WORKOUT</h2>
+      <div class="fitness-stat">
+        <strong>${completed ? "✓" : "—"}</strong>
+        <span>${completed ? "Training abgeschlossen" : "Training noch offen"}</span>
+      </div>
+
+      <div class="fitness-stat">
+        <strong>${getFitnessStreak()}</strong>
+        <span>Trainingstage in Folge</span>
+      </div>
+
+      <div class="fitness-button-row">
+        <button onclick="
+          setFitnessWorkoutCompleted(true);
+          openFitnessPanel('workout');
+        ">Training abschließen</button>
+
+        <button onclick="
+          setFitnessWorkoutCompleted(false);
+          openFitnessPanel('workout');
+        ">Zurücksetzen</button>
+      </div>
+    `;
+  }
+
+  if (panel === "diary") {
+    const diary = [...data.diary].sort((a, b) =>
+      b.date.localeCompare(a.date)
+    );
+
+    content.innerHTML = `
+      <h2>TRAININGSTAGEBUCH</h2>
+      <p>Dokumentiere deine Übungen und Fortschritte.</p>
+
+      <div class="fitness-input-row">
+        <input id="fitnessExerciseInput" placeholder="Übung, z. B. Bankdrücken">
+      </div>
+
+      <div class="fitness-input-row">
+        <input id="fitnessSetsInput" type="number" placeholder="Sätze">
+        <input id="fitnessRepsInput" type="number" placeholder="Wiederholungen">
+      </div>
+
+      <div class="fitness-input-row">
+        <input id="fitnessDiaryWeightInput" type="number" step="0.5" placeholder="Gewicht">
+        <select id="fitnessUnitInput">
+          <option value="kg">kg</option>
+          <option value="Körpergewicht">Körpergewicht</option>
+        </select>
+      </div>
+
+      <div class="fitness-input-row">
+        <input id="fitnessDurationInput" placeholder="Dauer, z. B. 60 Sekunden">
+      </div>
+
+      <textarea id="fitnessNotesInput" placeholder="Notizen und Fortschritte..."></textarea>
+
+      <button onclick="
+        submitFitnessDiaryEntry();
+        openFitnessPanel('diary');
+      ">Eintrag speichern</button>
+
+      <h3>VERGANGENE EINTRÄGE</h3>
+
+      <div class="fitness-history">
+        ${diary.map(entry => `
+          <div class="fitness-diary-entry">
+            <strong>${escapeFitnessText(entry.exercise || "Training")}</strong>
+            <small>${fitnessFormatDate(entry.date)}</small>
+            <p>
+              ${entry.sets || "—"} Sätze ·
+              ${entry.reps || "—"} Wiederholungen
+              ${entry.weight ? " · " + entry.weight + " " + (entry.unit || "kg") : ""}
+            </p>
+            ${entry.duration ? `<p>Dauer: ${escapeFitnessText(entry.duration)}</p>` : ""}
+            ${entry.notes ? `<p>${escapeFitnessText(entry.notes)}</p>` : ""}
+            <div class="fitness-button-row">
+              <button onclick="editFitnessDiaryEntry('${entry.id}')">Bearbeiten</button>
+              <button onclick="
+                if (confirm('Diesen Eintrag wirklich löschen?')) {
+                  deleteFitnessDiaryEntry('${entry.id}');
+                  openFitnessPanel('diary');
+                }
+              ">Löschen</button>
+            </div>
+          </div>
+        `).join("") || "<p>Dein Tagebuch ist noch leer.</p>"}
+      </div>
+    `;
+  }
+
+  if (panel === "archive") {
+    const diary = [...data.diary].sort((a, b) =>
+      b.date.localeCompare(a.date)
+    );
+
+    const grouped = {};
+    diary.forEach(entry => {
+      const key = (entry.date || "").slice(0, 7) || "Ohne Datum";
+      if (!grouped[key]) grouped[key] = [];
+      grouped[key].push(entry);
+    });
+
+    content.innerHTML = `
+      <h2>TRAININGSARCHIV</h2>
+      <p>Deine bisherigen Trainingseinträge nach Monaten sortiert.</p>
+
+      <div class="fitness-archive">
+        ${Object.keys(grouped).map(month => `
+          <h3>${month}</h3>
+          ${grouped[month].map(entry => `
+            <div class="fitness-history-row">
+              <span>
+                ${fitnessFormatDate(entry.date)} –
+                ${escapeFitnessText(entry.exercise || "Training")}
+              </span>
+              <strong>${entry.weight ? entry.weight + " " + (entry.unit || "kg") : ""}</strong>
+            </div>
+            ${entry.notes ? `<p>${escapeFitnessText(entry.notes)}</p>` : ""}
+          `).join("")}
+        `).join("") || "<p>Noch keine archivierten Einträge.</p>"}
+      </div>
+    `;
+  }
+
+  modal.style.display = "flex";
+}
+
+function closeFitnessPanel() {
+  const modal = document.getElementById("fitnessModal");
+  if (modal) modal.style.display = "none";
+}
+
+// ==========================================
+// GEWICHTSDIAGRAMM
+// ==========================================
+
+let fitnessWeightRange = "30";
+
+function buildFitnessWeightChart() {
+  const data = getFitnessData();
+  let weights = [...data.weights].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  if (fitnessWeightRange !== "all") {
+    const days = Number(fitnessWeightRange);
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - days);
+    const cutoffString = [
+      cutoff.getFullYear(),
+      String(cutoff.getMonth() + 1).padStart(2, "0"),
+      String(cutoff.getDate()).padStart(2, "0")
+    ].join("-");
+
+    weights = weights.filter(item => item.date >= cutoffString);
+  }
+
+  if (!weights.length) {
+    return `<div class="fitness-empty-chart">Noch keine Gewichtsdaten für diesen Zeitraum.</div>`;
+  }
+
+  const values = weights.map(item => Number(item.weight));
+  const min = Math.min(...values) - 1;
+  const max = Math.max(...values) + 1;
+  const range = max - min || 1;
+
+  const points = weights.map((item, index) => {
+    const x = weights.length === 1
+      ? 160
+      : 20 + (index / (weights.length - 1)) * 280;
+    const y = 155 - ((Number(item.weight) - min) / range) * 125;
+    return { x, y, item };
+  });
+
+  const line = points.map(p => `${p.x},${p.y}`).join(" ");
+  const area = `20,160 ${line} 300,160`;
+
+  return `
+    <svg class="fitness-chart" viewBox="0 0 320 180"
+      role="img" aria-label="Gewichtsverlauf">
+
+      <defs>
+        <linearGradient id="fitnessChartFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ff8a24" stop-opacity=".35"/>
+          <stop offset="100%" stop-color="#ff8a24" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+
+      <line x1="20" y1="30" x2="300" y2="30" stroke="#555" stroke-dasharray="3 5"/>
+      <line x1="20" y1="90" x2="300" y2="90" stroke="#555" stroke-dasharray="3 5"/>
+      <line x1="20" y1="155" x2="300" y2="155" stroke="#555" stroke-dasharray="3 5"/>
+
+      <polygon points="${area}" fill="url(#fitnessChartFill)"/>
+      <polyline points="${line}" fill="none" stroke="#ff8a24"
+        stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+      ${points.map((p, index) => `
+        <circle cx="${p.x}" cy="${p.y}" r="5"
+          fill="#ff9b38" stroke="#fff" stroke-width="1.5"
+          onclick="showFitnessWeightPoint(${index})"
+          style="cursor:pointer"/>
+      `).join("")}
+    </svg>
+
+    <div class="fitness-chart-labels">
+      <span>${fitnessFormatDate(weights[0].date)}</span>
+      <span>${fitnessFormatDate(weights[weights.length - 1].date)}</span>
+    </div>
+  `;
+}
+
+function showFitnessWeightPoint(index) {
+  let weights = [...getFitnessData().weights].sort((a, b) =>
+    a.date.localeCompare(b.date)
+  );
+
+  if (fitnessWeightRange !== "all") {
+    const cutoff = new Date();
+    cutoff.setDate(cutoff.getDate() - Number(fitnessWeightRange));
+    const cutoffString = [
+      cutoff.getFullYear(),
+      String(cutoff.getMonth() + 1).padStart(2, "0"),
+      String(cutoff.getDate()).padStart(2, "0")
+    ].join("-");
+
+    weights = weights.filter(item => item.date >= cutoffString);
+  }
+
+  const item = weights[index];
+  const output = document.getElementById("fitnessSelectedPoint");
+
+  if (item && output) {
+    output.innerHTML = `
+      <strong>${Number(item.weight).toFixed(1)} kg</strong>
+      <span>${fitnessFormatDate(item.date)}</span>
+    `;
+  }
+}
+
 
 // ==========================================
 // TAGEBUCH-EINGABE UND BEARBEITUNG
