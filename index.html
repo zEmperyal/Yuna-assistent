@@ -1404,12 +1404,19 @@ function renderCalendarPage() {
 
 /* Schichten: Montag bis Freitag */
 
+
 function getShift(date) {
+
+  if (getNRWHoliday(date)) {
+    return "FTG";
+  }
+
   const weekday = date.getDay();
 
   if (weekday === 0 || weekday === 6) {
     return "Frei";
   }
+
 
   const currentUTC = Date.UTC(
     date.getFullYear(),
