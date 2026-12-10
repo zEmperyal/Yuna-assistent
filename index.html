@@ -455,6 +455,193 @@ box-shadow:
   object-fit: cover;
   object-position: center 25%;
 } 
+
+/* YUNA Kalender */
+
+.calendar-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 16px;
+}
+
+.calendar-toolbar button,
+.calendar-action {
+  border: 1px solid rgba(230, 160, 255, .45);
+  border-radius: 16px;
+  padding: 9px 13px;
+  color: white;
+  background: rgba(180, 90, 220, .2);
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.calendar-weekdays div {
+  color: #d7b4e9;
+  font-size: 10px;
+  padding: 5px 0;
+}
+
+.calendar-day {
+  min-width: 0;
+  min-height: 65px;
+  border: 1px solid rgba(230, 160, 255, .2);
+  border-radius: 10px;
+  padding: 5px 2px;
+  color: white;
+  background: rgba(255,255,255,.045);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.calendar-day.selected {
+  border-color: #ff9de7;
+  background: rgba(200, 100, 220, .3);
+  box-shadow: 0 0 12px rgba(235, 130, 255, .35);
+}
+
+.calendar-day.today {
+  outline: 1px solid #e6a0ff;
+}
+
+.calendar-day-number {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.calendar-shift {
+  font-size: 8px;
+  line-height: 1.2;
+  color: #f0c2ff;
+  overflow-wrap: anywhere;
+}
+
+.calendar-shift.frueh {
+  color: #ffd58a;
+}
+
+.calendar-shift.nacht {
+  color: #b9a7ff;
+}
+
+.calendar-shift.spaet {
+  color: #ff9fdc;
+}
+
+.calendar-event-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ff9de7;
+}
+
+.calendar-details,
+.calendar-form {
+  margin-top: 18px;
+  padding: 15px;
+  border: 1px solid rgba(230, 160, 255, .28);
+  border-radius: 18px;
+  background: rgba(255,255,255,.055);
+  text-align: left;
+}
+
+.calendar-details h3,
+.calendar-form h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.calendar-event {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  font-size: 13px;
+}
+
+.calendar-event:last-child {
+  border-bottom: 0;
+}
+
+.calendar-event small {
+  display: block;
+  color: #d8bce8;
+  margin-top: 4px;
+}
+
+.calendar-delete {
+  margin-top: 7px;
+  border: 1px solid rgba(255,140,180,.5);
+  border-radius: 12px;
+  padding: 5px 10px;
+  color: #ffc0d9;
+  background: rgba(180,50,100,.15);
+  font-size: 11px;
+}
+
+.calendar-form input,
+.calendar-form select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 9px 0;
+  padding: 12px;
+  border: 1px solid rgba(230,160,255,.35);
+  border-radius: 12px;
+  color: white;
+  background: #30203f;
+  font-size: 14px;
+}
+
+.calendar-form input::placeholder {
+  color: #c9afd8;
+}
+
+.calendar-form button {
+  width: 100%;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px;
+  color: white;
+  font-weight: 700;
+  background: linear-gradient(120deg, #e58bd1, #9868dc);
+}
+
+.calendar-hint {
+  color: #d8bce8;
+  font-size: 11px;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+.calendar-page {
+  max-height: 65vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.calendar-page .calendar-toolbar strong {
+  font-size: 14px;
+}
+
+.calendar-menu-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid rgba(230,160,255,.4);
+  border-radius: 15px;
+  color: white;
+  background: rgba(180,90,220,.18);
+  text-align: left;
+}
+
 </style>
 </head>
 
@@ -560,18 +747,25 @@ box-shadow:
 </nav>
 
   <!-- Präsentationsansicht -->
-  <section class="presentation" id="presentation">
-    <div class="presentation-content">
-      <div class="presentation-tag">YUNA PRESENTATION MODE</div>
-      <h2 id="presentationTitle">Dein Briefing ♡</h2>
+  
+  
+<section class="presentation" id="presentation">
+  <div class="presentation-content">
+    <div class="presentation-tag">YUNA COMMAND CENTER</div>
+    <h2 id="presentationTitle">Dein persönlicher Bereich ♡</h2>
+
+    <div id="presentationBody">
       <p id="presentationText">
         Hier präsentiert YUNA später deine persönlichen Informationen.
       </p>
-      <button class="presentation-close" onclick="goHome()">
-        Zurück zu Home
-      </button>
     </div>
-  </section>
+
+    <button class="presentation-close" onclick="goHome()">
+      Zurück zu Home
+    </button>
+  </div>
+</section>
+
 
 </div>
 
@@ -617,25 +811,433 @@ function setWorkoutStatus(status) {
 
 /* Seiten und Präsentationen */
 
+
+/* =====================================
+   YUNA - NAVIGATION UND KALENDER
+===================================== */
+
+// Schichtsystem
+const SHIFT_START = new Date(2027, 0, 4);
+const SHIFT_NAMES = ["Früh", "Nacht", "Spät"];
+
+let calendarViewDate = new Date(2027, 0, 1);
+let calendarSelectedDate = "2027-01-04";
+
+let calendarEvents = [];
+
+try {
+  calendarEvents = JSON.parse(
+    localStorage.getItem("yunaCalendarEvents") || "[]"
+  );
+} catch (error) {
+  calendarEvents = [];
+}
+
+// Datum ohne Zeitzonenprobleme speichern
+function dateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function parseDateKey(value) {
+  const parts = value.split("-").map(Number);
+  return new Date(parts[0], parts[1] - 1, parts[2]);
+}
+
+// Automatische Schichtberechnung
+function getShift(date) {
+  const currentUTC = Date.UTC(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
+
+  const startUTC = Date.UTC(
+    SHIFT_START.getFullYear(),
+    SHIFT_START.getMonth(),
+    SHIFT_START.getDate()
+  );
+
+  const days = Math.floor(
+    (currentUTC - startUTC) / 86400000
+  );
+
+  const week = Math.floor(days / 7);
+  const phase = ((week % 3) + 3) % 3;
+
+  return SHIFT_NAMES[phase];
+}
+
+// Seitenverwaltung
+function setActiveNavigation(name) {
+  document.querySelectorAll(".navigation .nav-item")
+    .forEach(button => button.classList.remove("active"));
+
+  const buttons = document.querySelectorAll(
+    ".navigation .nav-item"
+  );
+
+  const names = ["Börse", "Fitness", "Home", "Ernährung", "Mehr"];
+  const index = name === "Kalender" ? 4 : names.indexOf(name);
+
+  if (index >= 0 && buttons[index]) {
+    buttons[index].classList.add("active");
+  }
+}
+
 function openPage(name) {
-  document.getElementById("presentationTitle").textContent = name;
-  document.getElementById("presentationText").textContent =
-    "Dieser Bereich wird im nächsten Entwicklungsschritt mit deinen persönlichen Daten und Funktionen verbunden.";
+  const title = document.getElementById("presentationTitle");
+  const body = document.getElementById("presentationBody");
+
+  title.textContent = name;
+  setActiveNavigation(name);
+
+  if (name === "Kalender") {
+    renderCalendarPage();
+  } else if (name === "Mehr") {
+    body.innerHTML = `
+      <p>Deine persönlichen Werkzeuge und Einstellungen.</p>
+      <button class="calendar-menu-button"
+        onclick="openPage('Kalender')">
+        📅 Kalender und Schichtplan öffnen
+      </button>
+      <p class="calendar-hint">
+        Hier werden später auch Erinnerungen,
+        Termine und weitere Einstellungen verwaltet.
+      </p>
+    `;
+  } else {
+    const descriptions = {
+      "Börse":
+        "Hier entsteht deine Börsenzentrale mit Marktdaten, Nachrichten, KI-Analysen und deinem Demo-Depot.",
+      "Fitness":
+        "Hier entstehen dein Schrittzähler, Trainingsplan, Workout-Verlauf und deine Fortschrittsübersicht.",
+      "Ernährung":
+        "Hier entstehen dein Wochenplan, Mahlzeiten, Kalorien, Makros und Supplements."
+    };
+
+    body.innerHTML = `
+      <p>${descriptions[name] || "Dieser Bereich wird vorbereitet."}</p>
+      <p class="calendar-hint">
+        Dieser Bereich wird später mit deinen persönlichen
+        Daten und Funktionen verbunden.
+      </p>
+    `;
+  }
+
   document.getElementById("presentation").classList.add("visible");
 }
 
+// Briefing
 function openBriefing() {
-  document.getElementById("briefingNotice").classList.remove("visible");
+  setActiveNavigation("Home");
+
+  document.getElementById("briefingNotice")
+    .classList.remove("visible");
+
   document.getElementById("presentationTitle").textContent =
     "Dein persönliches Briefing ♡";
-  document.getElementById("presentationText").textContent =
-    "Hier erscheinen später deine Nachrichten, Börsenentwicklungen, K-Pop-News und Technologie-Updates.";
+
+  document.getElementById("presentationBody").innerHTML = `
+    <p>
+      Hier erscheinen später deine Börsenanalysen,
+      Fußballprognosen, Fitnessinformationen,
+      Nachrichten und Termine für morgen.
+    </p>
+  `;
+
   document.getElementById("presentation").classList.add("visible");
 }
 
+// Zurück zur Startseite
 function goHome() {
-  document.getElementById("presentation").classList.remove("visible");
+  document.getElementById("presentation")
+    .classList.remove("visible");
+
+  setActiveNavigation("Home");
 }
+
+// Kalender öffnen
+function renderCalendarPage() {
+  document.getElementById("presentationBody").innerHTML = `
+    <div class="calendar-page">
+
+      <div class="calendar-hint">
+        DEIN AUTOMATISCHER SCHICHTPLAN
+        <br>
+        Früh → Nacht → Spät → Wiederholung
+        <br>
+        Start: 04. Januar 2027
+      </div>
+
+      <div class="calendar-toolbar">
+        <button onclick="changeCalendarMonth(-1)">❮</button>
+        <strong id="calendarMonthLabel"></strong>
+        <button onclick="changeCalendarMonth(1)">❯</button>
+      </div>
+
+      <div class="calendar-weekdays">
+        <div>Mo</div><div>Di</div><div>Mi</div>
+        <div>Do</div><div>Fr</div><div>Sa</div><div>So</div>
+      </div>
+
+      <div class="calendar-grid" id="calendarGrid"></div>
+
+      <div class="calendar-details" id="calendarDetails"></div>
+
+      <form class="calendar-form" id="calendarEventForm">
+        <h3>Neuen Termin eintragen</h3>
+
+        <input
+          id="calendarEventTitle"
+          type="text"
+          placeholder="Was steht an?"
+          maxlength="80"
+          required
+        >
+
+        <input
+          id="calendarEventDate"
+          type="date"
+          required
+        >
+
+        <select id="calendarEventType">
+          <option value="Termin">Termin</option>
+          <option value="Arzttermin">Arzttermin</option>
+          <option value="Geburtstag">Geburtstag</option>
+          <option value="Urlaub">Urlaub</option>
+          <option value="Sonstiges">Sonstiges</option>
+        </select>
+
+        <button type="submit">Termin speichern</button>
+      </form>
+
+      <p class="calendar-hint">
+        Deine Schichten werden automatisch berechnet.
+        Einzelne Termine kannst du jederzeit hinzufügen
+        oder löschen.
+      </p>
+
+    </div>
+  `;
+
+  renderCalendar();
+
+  document.getElementById("calendarEventForm")
+    .addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const title = document.getElementById(
+        "calendarEventTitle"
+      ).value.trim();
+
+      const date = document.getElementById(
+        "calendarEventDate"
+      ).value;
+
+      const type = document.getElementById(
+        "calendarEventType"
+      ).value;
+
+      if (!title || !date) return;
+
+      calendarEvents.push({
+        id: Date.now(),
+        title: title,
+        date: date,
+        type: type
+      });
+
+      saveCalendarEvents();
+
+      calendarSelectedDate = date;
+      calendarViewDate = parseDateKey(date);
+
+      renderCalendar();
+
+      document.getElementById("calendarEventTitle").value = "";
+    });
+}
+
+// Monat wechseln
+function changeCalendarMonth(amount) {
+  calendarViewDate.setMonth(
+    calendarViewDate.getMonth() + amount
+  );
+
+  renderCalendar();
+}
+
+// Kalender zeichnen
+function renderCalendar() {
+  const year = calendarViewDate.getFullYear();
+  const month = calendarViewDate.getMonth();
+
+  const monthName = calendarViewDate.toLocaleDateString(
+    "de-DE",
+    { month: "long", year: "numeric" }
+  );
+
+  document.getElementById("calendarMonthLabel")
+    .textContent = monthName;
+
+  const firstDay = new Date(year, month, 1);
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const offset = (firstDay.getDay() + 6) % 7;
+
+  let html = "";
+
+  for (let i = 0; i < offset; i++) {
+    html += "<div></div>";
+  }
+
+  const today = dateKey(new Date());
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const date = new Date(year, month, day);
+    const key = dateKey(date);
+    const shift = getShift(date);
+
+    const events = calendarEvents.filter(
+      item => item.date === key
+    );
+
+    const classes = ["calendar-day"];
+
+    if (key === calendarSelectedDate) {
+      classes.push("selected");
+    }
+
+    if (key === today) {
+      classes.push("today");
+    }
+
+    let shiftClass = "frueh";
+
+    if (shift === "Nacht") shiftClass = "nacht";
+    if (shift === "Spät") shiftClass = "spaet";
+
+    html += `
+      <button type="button"
+        class="${classes.join(" ")}"
+        onclick="selectCalendarDate('${key}')">
+
+        <span class="calendar-day-number">${day}</span>
+
+        <span class="calendar-shift ${shiftClass}">
+          ${shift}
+        </span>
+
+        ${events.length
+          ? '<span class="calendar-event-dot"></span>'
+          : ""}
+      </button>
+    `;
+  }
+
+  document.getElementById("calendarGrid").innerHTML = html;
+
+  renderCalendarDetails();
+}
+
+// Ausgewählten Tag anzeigen
+function selectCalendarDate(key) {
+  calendarSelectedDate = key;
+  renderCalendar();
+}
+
+// Termine des Tages anzeigen
+function renderCalendarDetails() {
+  const date = parseDateKey(calendarSelectedDate);
+
+  const shift = getShift(date);
+
+  const formattedDate = date.toLocaleDateString(
+    "de-DE",
+    {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }
+  );
+
+  const events = calendarEvents.filter(
+    item => item.date === calendarSelectedDate
+  );
+
+  let eventHTML = "";
+
+  if (events.length === 0) {
+    eventHTML = "<p>Keine Termine eingetragen.</p>";
+  } else {
+    events.forEach(item => {
+      eventHTML += `
+        <div class="calendar-event">
+          <strong>${escapeCalendarText(item.title)}</strong>
+          <small>${escapeCalendarText(item.type)}</small>
+          <button type="button"
+            class="calendar-delete"
+            onclick="deleteCalendarEvent(${item.id})">
+            Löschen
+          </button>
+        </div>
+      `;
+    });
+  }
+
+  document.getElementById("calendarDetails").innerHTML = `
+    <h3>${formattedDate}</h3>
+    <p>Deine Schicht: <strong>${shift}</strong></p>
+    ${eventHTML}
+  `;
+
+  const dateInput = document.getElementById("calendarEventDate");
+
+  if (dateInput) {
+    dateInput.value = calendarSelectedDate;
+  }
+}
+
+// HTML-Sonderzeichen in Terminen absichern
+function escapeCalendarText(value) {
+  return String(value).replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[char];
+  });
+}
+
+// Termine speichern
+function saveCalendarEvents() {
+  localStorage.setItem(
+    "yunaCalendarEvents",
+    JSON.stringify(calendarEvents)
+  );
+}
+
+// Termin löschen
+function deleteCalendarEvent(id) {
+  if (!confirm("Möchtest du diesen Termin wirklich löschen?")) {
+    return;
+  }
+
+  calendarEvents = calendarEvents.filter(
+    item => item.id !== id
+  );
+
+  saveCalendarEvents();
+  renderCalendar();
+}
+
 
 /* Zum Testen einer Briefing-Benachrichtigung:
    showBriefingNotice();
