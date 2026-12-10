@@ -1452,23 +1452,6 @@ function deleteCalendarEvent(id) {
     return;
   }
 
-  calendarEvents = calendarEvents.filter(
-    item => item.id !== id
-  );
-
-  saveCalendarEvents();
-
-  renderCalendar();
-  renderCalendarDayModal();
-}
-
-  calendarEvents = calendarEvents.filter(
-    item => item.id !== id
-  );
-
-  saveCalendarEvents();
-  renderCalendar();
-}
 
 
 /* Zum Testen einer Briefing-Benachrichtigung:
