@@ -355,7 +355,7 @@ box-shadow:
 
 .presentation {
   position: absolute;
-  z-index: 10;
+  z-index: 6;
   inset: 0;
   display: none;
   align-items: center;
@@ -693,10 +693,13 @@ box-shadow:
   font-size: 15px;
 }
 
+
 .calendar-form input,
 .calendar-form select {
   display: block;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   margin: 9px 0;
   padding: 12px;
@@ -706,6 +709,9 @@ box-shadow:
   background: #30203f;
   font-size: 14px;
   color-scheme: dark;
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
 }
 
 .calendar-form input::placeholder {
@@ -748,6 +754,100 @@ box-shadow:
 
   .calendar-dialog {
     padding: 16px;
+  }
+}
+
+/* YUNA – Transparente Mehr-Kacheln */
+
+.more-page {
+  width: 100%;
+  padding: 8px 0;
+}
+
+.more-intro {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.more-intro h3 {
+  color: #ffd2f0;
+  font-size: 19px;
+  margin-bottom: 5px;
+  text-shadow: 0 0 12px #ec86e8;
+}
+
+.more-intro p {
+  color: #ead2ee;
+  font-size: 11px;
+}
+
+.more-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.more-tile {
+  min-width: 0;
+  aspect-ratio: 1 / 1;
+  padding: 12px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  border: 1px solid rgba(255,155,255,.65);
+  border-radius: 20px;
+
+  background: rgba(100,45,145,.22);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+
+  box-shadow:
+    0 0 7px rgba(255,100,255,.35),
+    0 0 17px rgba(190,70,255,.18),
+    inset 0 0 12px rgba(255,160,255,.12);
+
+  color: #fff3ff;
+  text-align: center;
+  transition: .2s ease;
+}
+
+.more-tile:active {
+  transform: scale(.96);
+  background: rgba(150,70,180,.38);
+}
+
+.more-icon {
+  font-size: 30px;
+  line-height: 1.2;
+  filter: drop-shadow(0 0 8px rgba(240,150,255,.65));
+}
+
+.more-tile strong {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.more-tile small {
+  color: #e5c9f5;
+  font-size: 9px;
+  line-height: 1.3;
+}
+
+@media (max-height: 740px) {
+  .more-grid {
+    gap: 8px;
+  }
+
+  .more-tile {
+    border-radius: 16px;
+    gap: 5px;
+  }
+
+  .more-icon {
+    font-size: 25px;
   }
 }
 
@@ -869,9 +969,6 @@ box-shadow:
       </p>
     </div>
 
-    <button class="presentation-close" onclick="goHome()">
-      Zurück zu Home
-    </button>
   </div>
 </section>
 
@@ -1005,18 +1102,58 @@ function openPage(name) {
 
   if (name === "Kalender") {
     renderCalendarPage();
-  } else if (name === "Mehr") {
-    body.innerHTML = `
-      <p>Deine persönlichen Werkzeuge und Einstellungen.</p>
-      <button class="calendar-menu-button"
-        onclick="openPage('Kalender')">
-        📅 Kalender und Schichtplan öffnen
-      </button>
-      <p class="calendar-hint">
-        Hier werden später auch Erinnerungen,
-        Termine und weitere Einstellungen verwaltet.
-      </p>
-    `;
+
+} else if (name === "Mehr") {
+  body.innerHTML = `
+    <div class="more-page">
+
+      <div class="more-intro">
+        <h3>Deine Welt</h3>
+        <p>Alles Wichtige an einem Ort.</p>
+      </div>
+
+      <div class="more-grid">
+
+        <button class="more-tile" onclick="openPage('Fußball')">
+          <span class="more-icon">⚽</span>
+          <strong>Fußball</strong>
+          <small>Wett-Demokonto</small>
+        </button>
+
+        <button class="more-tile" onclick="openPage('Kalender')">
+          <span class="more-icon">📅</span>
+          <strong>Kalender</strong>
+          <small>Termine & Schichten</small>
+        </button>
+
+        <button class="more-tile" onclick="openPage('Casino')">
+          <span class="more-icon">🎰</span>
+          <strong>Casino</strong>
+          <small>Virtuelles Spielgeld</small>
+        </button>
+
+        <button class="more-tile" onclick="openPage('Börse')">
+          <span class="more-icon">📈</span>
+          <strong>Börse</strong>
+          <small>KI-Demodepot</small>
+        </button>
+
+        <button class="more-tile" onclick="openPage('Erinnerungen')">
+          <span class="more-icon">🔔</span>
+          <strong>Erinnerungen</strong>
+          <small>Aufgaben & Hinweise</small>
+        </button>
+
+        <button class="more-tile" onclick="openPage('Produktfinder')">
+          <span class="more-icon">🔎</span>
+          <strong>Produktfinder</strong>
+          <small>Angebote & Vergleiche</small>
+        </button>
+
+      </div>
+    </div>
+  `;
+
   } else {
     const descriptions = {
       "Börse":
