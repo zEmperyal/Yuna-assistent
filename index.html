@@ -290,30 +290,34 @@ box-shadow:
 
 /* Navigation */
 
+
 .navigation {
   position: absolute;
   z-index: 7;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  min-height: 76px;
-  padding: 9px 8px max(12px, env(safe-area-inset-bottom));
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  min-height: 66px;
+  padding: 8px 6px max(8px, env(safe-area-inset-bottom));
   display: flex;
   justify-content: space-around;
   align-items: center;
-  background: linear-gradient(
-    to bottom,
-    rgba(22, 10, 34, .10),
-    rgba(22, 10, 34, .94) 35%
-  );
-  border-top: 1px solid rgba(255,255,255,.10);
+  border: 1px solid rgba(230, 160, 255, .35);
+  border-radius: 28px;
+  background: rgba(35, 15, 60, .28);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 0 10px rgba(205, 100, 255, .20),
+    0 0 22px rgba(180, 80, 255, .12),
+    inset 0 0 12px rgba(255, 170, 255, .06);
 }
 
 .nav-item {
   flex: 1;
   border: 0;
   background: transparent;
-  color: #d3b9d8;
+  color: #e2c9ec;
   font-size: 10px;
   font-weight: 600;
   display: flex;
@@ -334,8 +338,8 @@ box-shadow:
 }
 
 .nav-item.home .nav-icon {
-  width: 47px;
-  height: 47px;
+  width: 43px;
+  height: 43px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -344,6 +348,7 @@ box-shadow:
   background: linear-gradient(140deg, #f29bd6, #9868dc);
   box-shadow: 0 0 22px #e58bdf99;
 }
+
 
 /* Präsentationsmodus */
 
