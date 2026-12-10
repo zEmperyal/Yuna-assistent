@@ -60,17 +60,18 @@ transform: translateZ(0);
   position: absolute;
   inset: 0;
   z-index: -2;
+  pointer-events: none;
   background:
     radial-gradient(ellipse at 50% 42%, #e18bd0 0%, transparent 48%),
     radial-gradient(ellipse at 10% 70%, #9b4baf55, transparent 40%),
     radial-gradient(ellipse at 90% 30%, #6655b955, transparent 40%);
 }
-
 .character {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .character img {
