@@ -163,29 +163,17 @@ button {
 /* Seitliche Informationsbereiche */
 
 
-.widget {
-  width: 100%;
-  min-height: 62px;
-  padding: 7px 3px;
-  border-radius: 16px;
-  border: 1px solid rgba(235, 155, 255, .75);
-  background: rgba(55, 25, 85, .65);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  box-shadow:
-    0 0 5px rgba(235, 120, 255, .65),
-    0 0 12px rgba(190, 70, 255, .4),
-    inset 0 0 8px rgba(255, 150, 255, .15);
-  text-align: center;
+.widgets {
+  position: absolute;
+  z-index: 4;
+  top: 35%;
+  left: 0;
+  right: 0;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  transition: .25s ease;
+  justify-content: space-between;
+  padding: 0 8px;
+  pointer-events: none;
 }
-
-
 
 .widget-column {
   display: flex;
@@ -199,18 +187,15 @@ button {
   width: 100%;
   min-height: 62px;
   padding: 7px 3px;
-  border-radius: 18px;
-  border: 1px solid rgba(226, 170, 255, .16);
-  background: linear-gradient(
-    145deg,
-    rgba(90, 43, 120, .22),
-    rgba(35, 18, 65, .12)
-  );
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(235, 155, 255, .8);
+  background: rgba(55, 25, 85, .38);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   box-shadow:
-    0 0 12px rgba(190, 90, 255, .10),
-    inset 0 0 12px rgba(255, 190, 255, .04);
+    0 0 5px rgba(235, 120, 255, .8),
+    0 0 14px rgba(190, 70, 255, .5),
+    inset 0 0 8px rgba(255, 150, 255, .2);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -222,7 +207,7 @@ button {
 
 .widget:active {
   transform: scale(.96);
-  background: rgba(130, 65, 160, .35);
+  background: rgba(130, 65, 160, .45);
 }
 
 .widget-icon {
@@ -232,21 +217,25 @@ button {
 
 .widget-label {
   font-size: 7px;
-  color: #e9b5ff;
+  color: #f0c0ff;
   letter-spacing: 1px;
   font-weight: 600;
+  text-shadow: 0 0 6px rgba(230, 140, 255, .7);
 }
 
 .widget-value {
   font-size: 10px;
   font-weight: 700;
   color: #fff5ff;
+  text-shadow: 0 0 7px rgba(230, 140, 255, .5);
 }
 
 .widget-detail {
   font-size: 7px;
-  color: #d9c2ed;
+  color: #e5c9f5;
 }
+
+
 
 
 
