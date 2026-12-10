@@ -587,7 +587,16 @@ box-shadow:
   font-size: 8px;
   text-shadow: 0 0 7px rgba(255,213,138,.7);
 }
-
+.calendar-holiday {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255,213,138,.4);
+  border-radius: 12px;
+  background: rgba(255,190,90,.10);
+  color: #ffdfa5;
+  font-size: 12px;
+  font-weight: 700;
+}
 .calendar-day.holiday {
   border-color: rgba(255,213,138,.7);
   background: rgba(255,190,90,.10);
@@ -1488,7 +1497,7 @@ function renderCalendar() {
     const date = new Date(year, month, day);
     const key = dateKey(date);
     const shift = getShift(date);
-
+const holiday = getNRWHoliday(date);
     const events = calendarEvents.filter(
       item => item.date === key
     );
@@ -1506,13 +1515,15 @@ function renderCalendar() {
     if (shift === "Frei") {
       classes.push("weekend");
     }
-
+if (holiday) {
+  classes.push("holiday");
+}
     let shiftClass = "frueh";
 
     if (shift === "Nacht") shiftClass = "nacht";
     if (shift === "Spät") shiftClass = "spaet";
     if (shift === "Frei") shiftClass = "frei";
-
+if (shift === "FTG") shiftClass = "ftg";
     html += `
       <button type="button"
         class="${classes.join(" ")}"
@@ -1553,7 +1564,7 @@ function renderCalendarDayModal() {
 
   const date = parseDateKey(calendarSelectedDate);
   const shift = getShift(date);
-
+const holiday = getNRWHoliday(date);
   const formattedDate = date.toLocaleDateString(
     "de-DE",
     {
@@ -1605,11 +1616,14 @@ function renderCalendarDayModal() {
   document.getElementById("calendarDayContent").innerHTML = `
     <h3>${formattedDate}</h3>
 
-    <p class="calendar-dialog-subtitle">
-      Deine Schicht: <strong>${shift}</strong>
-    </p>
+  <p class="calendar-dialog-subtitle">
+  ${holiday ? "Feiertag" : "Deine Schicht"}:
+  <strong>${holiday ? "Frei" : shift}</strong>
+</p>
 
-    ${eventHTML}
+${holiday ? `<div class="calendar-holiday">🎉 ${escapeCalendarText(holiday)}</div>` : ""}
+
+${eventHTML}
   `;
 
   document.getElementById("calendarEventDate").value =
