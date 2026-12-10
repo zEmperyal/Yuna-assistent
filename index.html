@@ -375,6 +375,23 @@ box-shadow:
   max-width: 450px;
 }
 
+/* Nur die Mehr-Seite darf scrollen */
+
+.presentation-content.more-scroll {
+  max-height: calc(100dvh - 125px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 5px 25px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Andere Seiten bleiben ohne Scrollen */
+
+.presentation-content:not(.more-scroll) {
+  overflow: hidden;
+}
+
 .presentation-tag {
   font-size: 10px;
   letter-spacing: 3px;
@@ -1096,6 +1113,9 @@ function setActiveNavigation(name) {
 function openPage(name) {
   const title = document.getElementById("presentationTitle");
   const body = document.getElementById("presentationBody");
+
+const content = document.querySelector(".presentation-content");
+content.classList.toggle("more-scroll", name === "Mehr");
 
   title.textContent = name;
   setActiveNavigation(name);
