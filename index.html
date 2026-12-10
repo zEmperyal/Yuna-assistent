@@ -47,7 +47,9 @@ button {
   height: 100dvh;
   overflow: hidden;
   isolation: isolate;
-  background:
+  -webkit-transform: translateZ(0);
+transform: translateZ(0);
+ background:
     radial-gradient(ellipse at 50% 40%, #98518d 0%, #48254f 42%, #180d25 100%);
 }
 
@@ -294,7 +296,8 @@ box-shadow:
 
 .navigation {
   position: absolute;
-  z-index: 20;
+  -webkit-transform: translateZ(0);
+ z-index: 20;
   bottom: 10px;
   left: 12px;
   right: 12px;
